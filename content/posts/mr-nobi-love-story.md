@@ -7,6 +7,8 @@ draft: false
 featured_image: "/assets/img/ong-bo-chuan-muc.jpg"
 ---
 
+<a id="figure--fig:nobi"></a>
+
 {{< figure src="/assets/img/ong-bo-chuan-muc.jpg" caption="<span class=\"figure-number\">Figure 1: </span>Ong Nobi" >}}
 
 Ông Nobi là bố của Nobita, nhà nghèo, bố mẹ không có gì để lại cho con.
