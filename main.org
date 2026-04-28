@@ -453,7 +453,7 @@ Một hướng tiếp cận khác bền vững hơn là *không tạo DSL độc
 #+NAME: fig:lisp-dsl
 #+CAPTION: Lisp như là một lớp điều khiển cho những thứ phức tạp không rõ ràng
 #+ATTR_LaTeX: :placement [!htpb] :center t
-[[file:/assets/img/lisp-dsl.png]]
+[[file:assets/img/lisp-control.jpg]]
 
 *** 2. Vấn đề cốt lõi của DSL
 :PROPERTIES:
