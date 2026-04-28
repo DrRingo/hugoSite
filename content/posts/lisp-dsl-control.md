@@ -17,7 +17,7 @@ Một hướng tiếp cận khác bền vững hơn là **không tạo DSL độ
 
 <a id="figure--fig:lisp-dsl"></a>
 
-{{< figure src="assets/img/lisp-control.jpg" caption="<span class=\"figure-number\">Figure 1: </span>Lisp như là một lớp điều khiển cho những thứ phức tạp không rõ ràng" >}}
+{{< figure src="/assets/img/lisp-control.jpg" caption="<span class=\"figure-number\">Figure 1: </span>Lisp như là một lớp điều khiển cho những thứ phức tạp không rõ ràng" >}}
 
 
 ## 2. Vấn đề cốt lõi của DSL {#vấn-đề-cốt-lõi-của-dsl}
