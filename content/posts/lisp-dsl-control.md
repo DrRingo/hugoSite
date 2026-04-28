@@ -15,7 +15,7 @@ Một hướng tiếp cận khác bền vững hơn là **không tạo DSL độ
 
 ---
 
-<a id="figure--fig:lisp-dsl"></a>
+<a id="figure--fig:lisp-control"></a>
 
 {{< figure src="/assets/img/lisp-control.jpg" caption="<span class=\"figure-number\">Figure 1: </span>Lisp như là một lớp điều khiển cho những thứ phức tạp không rõ ràng" >}}
 
