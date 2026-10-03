@@ -2,7 +2,7 @@
 title: "Một kỉ niệm với Euler"
 author: ["Ringo Stark"]
 publishDate: 2021-06-20T09:22:00+07:00
-lastmod: 2026-10-03T12:47:04+07:00
+lastmod: 2026-10-03T13:04:47+07:00
 tags: ["mathnotes"]
 categories: ["math"]
 draft: false

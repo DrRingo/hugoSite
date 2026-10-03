@@ -2,7 +2,7 @@
 title: "Chánh niệm là đức hạnh duy nhất tồn tại"
 author: ["Ringo Stark"]
 publishDate: 2023-08-26
-lastmod: 2026-10-03T12:47:04+07:00
+lastmod: 2026-10-03T13:04:46+07:00
 tags: ["philosophy"]
 categories: ["think"]
 draft: false
