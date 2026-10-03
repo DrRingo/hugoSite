@@ -2,7 +2,7 @@
 title: "Lisp như lớp điều khiển: vượt lên trên DSL"
 author: ["Ringo Stark"]
 publishDate: 2026-01-06T14:02:00+07:00
-lastmod: 2026-10-03T13:22:05+07:00
+lastmod: 2026-10-03T13:28:13+07:00
 categories: ["shell"]
 draft: false
 featured_image: "/assets/images/posts/lisp-dsl.png"

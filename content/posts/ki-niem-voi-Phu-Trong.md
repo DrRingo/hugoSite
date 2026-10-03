@@ -2,7 +2,7 @@
 title: "Một kỉ niệm với Phú Trọng"
 author: ["Ringo Stark"]
 publishDate: 2024-07-23T10:18:00+07:00
-lastmod: 2026-10-03T13:22:05+07:00
+lastmod: 2026-10-03T13:28:13+07:00
 tags: ["budha"]
 categories: ["think"]
 draft: false

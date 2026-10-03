@@ -2,7 +2,7 @@
 title: "Bàn về thành công"
 author: ["Ringo Stark"]
 publishDate: 2026-04-26T20:35:00+07:00
-lastmod: 2026-10-03T13:22:06+07:00
+lastmod: 2026-10-03T13:28:14+07:00
 tags: ["philosophy"]
 categories: ["think"]
 draft: false

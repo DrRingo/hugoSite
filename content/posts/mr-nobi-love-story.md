@@ -2,7 +2,7 @@
 title: "Chuyện tình của ông Nobi"
 author: ["Ringo Stark"]
 publishDate: 2017-05-06
-lastmod: 2026-10-03T13:22:05+07:00
+lastmod: 2026-10-03T13:28:13+07:00
 categories: ["think"]
 draft: false
 featured_image: "/assets/images/posts/ong-bo-chuan-muc.jpg"

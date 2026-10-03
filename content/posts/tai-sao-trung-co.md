@@ -2,7 +2,7 @@
 title: "Tại sao Trung Cổ"
 author: ["Ringo Stark"]
 publishDate: 2019-02-05
-lastmod: 2026-10-03T13:22:05+07:00
+lastmod: 2026-10-03T13:28:13+07:00
 tags: ["philosophy"]
 categories: ["think"]
 draft: false

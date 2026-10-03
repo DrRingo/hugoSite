@@ -2,7 +2,7 @@
 title: "Tình yêu con người"
 author: ["Ringo Stark"]
 publishDate: 2021-02-20T22:21:00+07:00
-lastmod: 2026-10-03T13:22:05+07:00
+lastmod: 2026-10-03T13:28:13+07:00
 tags: ["medicine"]
 categories: ["think"]
 draft: false

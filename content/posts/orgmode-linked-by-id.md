@@ -2,7 +2,7 @@
 title: "Org-mode Linking by ID: Giải pháp liên kết thông minh cho Emacs"
 author: ["Ringo Stark"]
 publishDate: 2025-07-19T16:26:00+07:00
-lastmod: 2026-10-03T13:22:04+07:00
+lastmod: 2026-10-03T13:28:13+07:00
 categories: ["shell"]
 draft: false
 featured_image: "/assets/images/posts/fish/cyprinus-dobula.jpg"
