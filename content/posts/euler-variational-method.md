@@ -1,11 +1,12 @@
 ---
 title: "Một kỉ niệm khác với Euler"
-author: ["Nguyễn Bình Thành"]
+author: ["Ringo Stark"]
 publishDate: 2024-06-17T10:08:00+07:00
+lastmod: 2026-10-03T12:47:04+07:00
 tags: ["mathnotes"]
 categories: ["math"]
 draft: false
-featured_image: "/assets/img/taj-mahah.jpeg"
+featured_image: "/assets/images/posts/taj-mahah.jpeg"
 ---
 
 Cách đây mấy năm, trong lúc đang tìm kiếm đề tài cho luận văn của mình, tôi đã thử tìm hiểu bộ môn giải tích biến phân. Đó là môn tôi chưa được học trong chương trình, nhưng mà nó hứa hẹn tôi về một phương pháp tối ưu, nên tôi đọc, thế thôi.

@@ -1,21 +1,22 @@
 ---
 title: "Giới thiệu bb-form: Công cụ tạo form terminal đẹp mắt với Clojure"
-author: ["Nguyễn Bình Thành"]
+author: ["Ringo Stark"]
 publishDate: 2025-07-18T21:32:00+07:00
+lastmod: 2026-10-03T12:47:03+07:00
 tags: ["clojure"]
 categories: ["shell"]
 draft: false
-featured_image: "/assets/img/fish/trigla-pini.jpg"
+featured_image: "/assets/images/posts/fish/trigla-pini.jpg"
 ---
 
 ## Mục đích sử dụng {#mục-đích-sử-dụng}
 
 **bb-form** là một công cụ mạnh mẽ được viết bằng Clojure và Babashka, giúp tạo ra những form thu thập dữ liệu đẹp mắt ngay trong terminal. Dự án này được thiết kế để giải quyết nhu cầu tạo giao diện người dùng thân thiện cho các ứng dụng command-line, đặc biệt hữu ích cho:
 
--   **Thu thập dữ liệu từ người dùng**: Tạo form đăng ký, khảo sát, cấu hình
--   **Tạo wizard cài đặt**: Hướng dẫn người dùng qua các bước cài đặt
--   **Thu thập thông tin cấu hình**: Tạo file config với giao diện thân thiện
--   **Tạo form phân nhánh**: Hỗ trợ logic phức tạp với các câu hỏi có điều kiện
+    **Thu thập dữ liệu từ người dùng**: Tạo form đăng ký, khảo sát, cấu hình
+    **Tạo wizard cài đặt**: Hướng dẫn người dùng qua các bước cài đặt
+    **Thu thập thông tin cấu hình**: Tạo file config với giao diện thân thiện
+    **Tạo form phân nhánh**: Hỗ trợ logic phức tạp với các câu hỏi có điều kiện
 
 
 ### Điểm nổi bật của bb-form {#điểm-nổi-bật-của-bb-form}
@@ -34,8 +35,8 @@ featured_image: "/assets/img/fish/trigla-pini.jpg"
 
 Trước khi cài đặt bb-form, bạn cần có:
 
--   [Clojure babashka](https://babashka.org/) - Runtime Clojure nhanh
--   [Charm-gum](https://github.com/charmbracelet/gum) - Thư viện tạo giao diện terminal đẹp
+    [Clojure babashka](https://babashka.org/) - Runtime Clojure nhanh
+    [Charm-gum](https://github.com/charmbracelet/gum) - Thư viện tạo giao diện terminal đẹp
 
 
 ### Cài đặt nhanh với bbin (Khuyến nghị) {#cài-đặt-nhanh-với-bbin--khuyến-nghị}
@@ -71,9 +72,9 @@ bb src/com/drbinhthanh/bb_form.clj form.json [--values values.json] [--out outpu
 
 ### Cách sử dụng cơ bản {#cách-sử-dụng-cơ-bản}
 
-1.  **Tạo file form JSON**: Định nghĩa cấu trúc form của bạn
-2.  **Chạy form**: Sử dụng lệnh bb-form với file config
-3.  **Thu thập kết quả**: Dữ liệu được lưu vào file JSON
+    **Tạo file form JSON**: Định nghĩa cấu trúc form của bạn
+    **Chạy form**: Sử dụng lệnh bb-form với file config
+    **Thu thập kết quả**: Dữ liệu được lưu vào file JSON
 
 
 ### Ví dụ sử dụng {#ví-dụ-sử-dụng}
@@ -127,11 +128,11 @@ Cấu trúc cơ bản của file form:
 
 ### Các loại field hỗ trợ {#các-loại-field-hỗ-trợ}
 
--   **text**: Input văn bản (hỗ trợ regex validation)
--   **number**: Input số nguyên với validation
--   **date**: Input ngày tháng (format DD-MM-YYYY)
--   **select**: Dropdown chọn một lựa chọn
--   **multiselect**: Chọn nhiều lựa chọn
+    **text**: Input văn bản (hỗ trợ regex validation)
+    **number**: Input số nguyên với validation
+    **date**: Input ngày tháng (format DD-MM-YYYY)
+    **select**: Dropdown chọn một lựa chọn
+    **multiselect**: Chọn nhiều lựa chọn
 
 
 ### Ví dụ form thực tế {#ví-dụ-form-thực-tế}
@@ -180,24 +181,24 @@ Dự án có sẵn ví dụ form tìm kiếm đài radio:
 
 ### Giao diện người dùng tối ưu {#giao-diện-người-dùng-tối-ưu}
 
--   **Màn hình sạch sẽ**: Tự động xóa màn hình trước khi hiển thị form
--   **Dòng trạng thái cố định**: Hiển thị thông báo lỗi ở vị trí cố định
--   **Validation real-time**: Thông báo lỗi ngay lập tức khi nhập sai
--   **Giao diện nhất quán**: Thiết kế thống nhất trong suốt quá trình
+    **Màn hình sạch sẽ**: Tự động xóa màn hình trước khi hiển thị form
+    **Dòng trạng thái cố định**: Hiển thị thông báo lỗi ở vị trí cố định
+    **Validation real-time**: Thông báo lỗi ngay lập tức khi nhập sai
+    **Giao diện nhất quán**: Thiết kế thống nhất trong suốt quá trình
 
 
 ### Tính năng phân nhánh mạnh mẽ {#tính-năng-phân-nhánh-mạnh-mẽ}
 
--   **Logic có điều kiện**: Hiển thị field con dựa trên lựa chọn
--   **Hỗ trợ nhiều cấp**: Có thể tạo phân nhánh phức tạp
--   **Tự động ẩn/hiện**: Field được quản lý thông minh
+    **Logic có điều kiện**: Hiển thị field con dựa trên lựa chọn
+    **Hỗ trợ nhiều cấp**: Có thể tạo phân nhánh phức tạp
+    **Tự động ẩn/hiện**: Field được quản lý thông minh
 
 
 ### Validation thông minh {#validation-thông-minh}
 
--   **Regex validation**: Hỗ trợ kiểm tra định dạng với regex
--   **Thông báo lỗi tùy chỉnh**: Tạo thông báo lỗi riêng cho từng field
--   **Validation đa dạng**: Số, ngày tháng, email, v.v.
+    **Regex validation**: Hỗ trợ kiểm tra định dạng với regex
+    **Thông báo lỗi tùy chỉnh**: Tạo thông báo lỗi riêng cho từng field
+    **Validation đa dạng**: Số, ngày tháng, email, v.v.
 
 
 ## Kết quả đầu ra {#kết-quả-đầu-ra}
@@ -251,11 +252,11 @@ Dữ liệu được lưu vào file JSON với cấu trúc rõ ràng:
 
 ### Tính năng dự kiến {#tính-năng-dự-kiến}
 
--   **Form builder GUI**: Tạo form bằng giao diện đồ họa
--   **Template library**: Thư viện form mẫu cho các trường hợp phổ biến
--   **Cloud sync**: Đồng bộ form và dữ liệu qua cloud
--   **Collaboration**: Chia sẻ và cộng tác trên form
--   **Analytics**: Phân tích dữ liệu thu thập được
+    **Form builder GUI**: Tạo form bằng giao diện đồ họa
+    **Template library**: Thư viện form mẫu cho các trường hợp phổ biến
+    **Cloud sync**: Đồng bộ form và dữ liệu qua cloud
+    **Collaboration**: Chia sẻ và cộng tác trên form
+    **Analytics**: Phân tích dữ liệu thu thập được
 
 
 ## Kết luận {#kết-luận}

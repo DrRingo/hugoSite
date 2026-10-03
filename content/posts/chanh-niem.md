@@ -1,11 +1,12 @@
 ---
 title: "Chánh niệm là đức hạnh duy nhất tồn tại"
-author: ["Nguyễn Bình Thành"]
+author: ["Ringo Stark"]
 publishDate: 2023-08-26
+lastmod: 2026-10-03T12:47:04+07:00
 tags: ["philosophy"]
 categories: ["think"]
 draft: false
-featured_image: "/assets/img/mangthaichanhniem.JPG"
+featured_image: "/assets/images/posts/mangthaichanhniem.jpg"
 ---
 
 > Đức Phật đã nói, chánh niệm là đức hạnh duy nhất tồn tại

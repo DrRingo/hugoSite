@@ -1,11 +1,12 @@
 ---
 title: "Một kỉ niệm với Euler"
-author: ["Nguyễn Bình Thành"]
+author: ["Ringo Stark"]
 publishDate: 2021-06-20T09:22:00+07:00
+lastmod: 2026-10-03T12:47:04+07:00
 tags: ["mathnotes"]
 categories: ["math"]
 draft: false
-featured_image: "/assets/img/daiso2.jpg"
+featured_image: "/assets/images/posts/daiso2.jpg"
 ---
 
 Như các bạn cũng biết, dạo này em có xách vở đi học ngành toán cao cấp.

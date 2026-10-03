@@ -1,10 +1,11 @@
 ---
 title: "Bí mật của cuộc sống"
-author: ["Nguyễn Bình Thành"]
+author: ["Ringo Stark"]
 publishDate: 2025-01-05T08:15:00+07:00
+lastmod: 2026-10-03T12:47:03+07:00
 categories: ["think"]
 draft: false
-featured_image: "/assets/img/gayaando.jpg"
+featured_image: "/assets/images/posts/gayaando.jpg"
 ---
 
 Một kẻ tầm sư học đạo nghe nói có vị guru thông thái nhất toàn cõi Ấn Độ đang sống trên đỉnh ngọn núi cao nhất của Ấn Độ. Vì vậy, anh ta vất vả lặn lội khắp ngọn núi non và khắp thành Delhi cho đến khi tìm ra được ngọn núi trừ danh nọ.

@@ -1,11 +1,12 @@
 ---
 title: "Euler và nước Nga"
-author: ["Nguyễn Bình Thành"]
+author: ["Ringo Stark"]
 publishDate: 2024-10-26T00:00:00+07:00
+lastmod: 2026-10-03T12:47:04+07:00
 tags: ["mathnotes"]
 categories: ["math"]
 draft: false
-featured_image: "/assets/img/toitruocmoeuler.jpg"
+featured_image: "/assets/images/posts/toitruocmoeuler.jpg"
 ---
 
 Có một câu chuyện mình muốn kể cho các bạn, đó là từ chuyến đi Nga vừa rồi.

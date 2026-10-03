@@ -1,10 +1,11 @@
 ---
 title: "Org-mode Linking by ID: Giải pháp liên kết thông minh cho Emacs"
-author: ["Nguyễn Bình Thành"]
+author: ["Ringo Stark"]
 publishDate: 2025-07-19T16:26:00+07:00
+lastmod: 2026-10-03T12:47:03+07:00
 categories: ["shell"]
 draft: false
-featured_image: "/assets/img/fish/cyprinus-dobula.jpg"
+featured_image: "/assets/images/posts/fish/cyprinus-dobula.jpg"
 ---
 
 ## Giới thiệu {#giới-thiệu}
@@ -18,27 +19,27 @@ ghi chú, kể cả khi tài liệu lớn hoặc nhiều file.
 
 ## Tại sao nên dùng liên kết bằng ID? {#tại-sao-nên-dùng-liên-kết-bằng-id}
 
--   **Ổn định:** Khi đổi tên tiêu đề, liên kết truyền thống sẽ hỏng, còn
+    **Ổn định:** Khi đổi tên tiêu đề, liên kết truyền thống sẽ hỏng, còn
     liên kết theo ID luôn hoạt động.
--   **Tự động:** Không cần nghĩ tên ID thủ công, chỉ cần dùng
+    **Tự động:** Không cần nghĩ tên ID thủ công, chỉ cần dùng
     `org-id-get-create` (thường là `SPC m I`).
--   **Tìm kiếm nhanh:** Có thể tìm và chèn liên kết đến bất kỳ tiêu đề, hình
+    **Tìm kiếm nhanh:** Có thể tìm và chèn liên kết đến bất kỳ tiêu đề, hình
     ảnh, bảng nào trong file hoặc thư mục với fuzzy search (Helm).
 
 
 ## Các tính năng chính {#các-tính-năng-chính}
 
-1.  **Liên kết header trong file hiện tại**
-    -   Phím tắt: `C-c l i` (hoặc `SPC l i` với Doom)
-    -   Tìm tất cả header có ID trong file đang mở, chọn từ danh sách và
+    **Liên kết header trong file hiện tại**
+        Phím tắt: `C-c l i` (hoặc `SPC l i` với Doom)
+        Tìm tất cả header có ID trong file đang mở, chọn từ danh sách và
         chèn liên kết ID vào vị trí con trỏ.
-2.  **Liên kết header trong thư mục**
-    -   Phím tắt: `C-c l f` (hoặc `SPC l f`)
-    -   Tìm header có ID trong tất cả file `.org` trong thư mục (không bao
+    **Liên kết header trong thư mục**
+        Phím tắt: `C-c l f` (hoặc `SPC l f`)
+        Tìm header có ID trong tất cả file `.org` trong thư mục (không bao
         gồm thư mục con), fuzzy search với Helm, chọn tương tác.
-3.  **Liên kết đến hình ảnh/bảng có tên**
-    -   Phím tắt: `C-c l c` (hoặc `SPC l c`)
-    -   Tìm đối tượng có `#+NAME` và `#+CAPTION`, hiển thị danh sách
+    **Liên kết đến hình ảnh/bảng có tên**
+        Phím tắt: `C-c l c` (hoặc `SPC l c`)
+        Tìm đối tượng có `#+NAME` và `#+CAPTION`, hiển thị danh sách
         caption cho người dùng chọn, cho phép tuỳ chỉnh mô tả liên kết.
 
 
@@ -47,41 +48,46 @@ ghi chú, kể cả khi tài liệu lớn hoặc nhiều file.
 
 ### Doom Emacs {#doom-emacs}
 
-1.  Thêm vào `~/.config/doom/packages.el`:
+    Thêm vào `~/.config/doom/packages.el`:
+
     ```elisp
-          (package! orgmode-linked-by-id
-            :recipe (:host github :repo "drringo/orgmode-linked-by-id"))
+    (package! orgmode-linked-by-id
+      :recipe (:host github :repo "drringo/orgmode-linked-by-id"))
     ```
 
-2.  Chạy `doom sync` và khởi động lại Emacs.
+    Chạy `doom sync` và khởi động lại Emacs.
 
-3.  Thêm vào `~/.config/doom/config.el`:
+    Thêm vào `~/.config/doom/config.el`:
+
     ```elisp
-          (require 'orgmode-linked-by-id)
+    (require 'orgmode-linked-by-id)
     ```
 
-4.  (Tùy chọn) Nếu muốn dùng phím tắt kiểu Doom (`SPC l i`...), thêm:
+    (Tùy chọn) Nếu muốn dùng phím tắt kiểu Doom (`SPC l i`...), thêm:
+
     ```elisp
-          (when (fboundp 'map!)
-            (map! :leader
-                  (:prefix ("l" . "org link by id")
-                   :desc "Insert ID in file"   "i" #'drringo/org-get-headers-with-ids
-                   :desc "Insert ID in folder" "f" #'drringo/org-get-headers-with-ids-in-folder
-                   :desc "Insert entity link"  "c" #'drringo/helm-insert-org-image-link-with-custom-caption)))
+    (when (fboundp 'map!)
+      (map! :leader
+            (:prefix ("l" . "org link by id")
+             :desc "Insert ID in file"   "i" #'drringo/org-get-headers-with-ids
+             :desc "Insert ID in folder" "f" #'drringo/org-get-headers-with-ids-in-folder
+             :desc "Insert entity link"  "c" #'drringo/helm-insert-org-image-link-with-custom-caption)))
     ```
 
 
 ### Emacs thường {#emacs-thường}
 
-1.  Clone repo:
+    Clone repo:
+
     ```sh
-          git clone https://github.com/drringo/orgmode-linked-by-id.git ~/.emacs.d/lisp/orgmode-linked-by-id
+    git clone https://github.com/drringo/orgmode-linked-by-id.git ~/.emacs.d/lisp/orgmode-linked-by-id
     ```
 
-2.  Thêm vào `init.el` hoặc `.emacs`:
+    Thêm vào `init.el` hoặc `.emacs`:
+
     ```elisp
-          (add-to-list 'load-path "~/.emacs.d/lisp/orgmode-linked-by-id")
-          (require 'orgmode-linked-by-id)
+    (add-to-list 'load-path "~/.emacs.d/lisp/orgmode-linked-by-id")
+    (require 'orgmode-linked-by-id)
     ```
 
 
@@ -90,12 +96,12 @@ ghi chú, kể cả khi tài liệu lớn hoặc nhiều file.
 
 ### Quy trình cơ bản {#quy-trình-cơ-bản}
 
-1.  **Tạo ID cho header:** Đặt con trỏ vào tiêu đề, dùng `SPC m I` (hoặc
+    **Tạo ID cho header:** Đặt con trỏ vào tiêu đề, dùng `SPC m I` (hoặc
     `org-id-get-create`).
-2.  **Chèn liên kết:** Dùng phím tắt tương ứng (`C-c l i`, `C-c l f`,
+    **Chèn liên kết:** Dùng phím tắt tương ứng (`C-c l i`, `C-c l f`,
     `C-c l c`).
-3.  **Chọn header/đối tượng:** Từ danh sách hiển thị (Helm).
-4.  **Tùy chỉnh mô tả:** Có thể sửa description trước khi chèn link.
+    **Chọn header/đối tượng:** Từ danh sách hiển thị (Helm).
+    **Tùy chỉnh mô tả:** Có thể sửa description trước khi chèn link.
 
 
 ### Ví dụ {#ví-dụ}
@@ -134,16 +140,16 @@ Liên kết đến [[my-image][Hình ảnh mẫu]].
 
 ## Lưu ý {#lưu-ý}
 
--   Extension tương thích cả Doom Emacs và Emacs thường.
--   Không dùng `map!` trong file package, chỉ dùng trong config cá nhân
+    Extension tương thích cả Doom Emacs và Emacs thường.
+    Không dùng `map!` trong file package, chỉ dùng trong config cá nhân
     nếu bạn dùng Doom.
--   Tất cả phím tắt đều có sẵn qua `global-set-key`.
+    Tất cả phím tắt đều có sẵn qua `global-set-key`.
 
 
 ## Đóng góp &amp; Liên hệ {#đóng-góp-liên-hệ}
 
--   **Repository:** <https://github.com/drringo/orgmode-linked-by-id>
--   **Issues:** <https://github.com/drringo/orgmode-linked-by-id/issues>
+    **Repository:** <https://github.com/drringo/orgmode-linked-by-id>
+    **Issues:** <https://github.com/drringo/orgmode-linked-by-id/issues>
 
 ---
 

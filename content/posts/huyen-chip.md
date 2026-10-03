@@ -1,11 +1,12 @@
 ---
 title: "Về Huyền Chip và tất cả các em chip chip"
-author: ["Nguyễn Bình Thành"]
+author: ["Ringo Stark"]
 publishDate: 2013-10-04T12:47:00+07:00
+lastmod: 2026-10-03T12:47:04+07:00
 tags: ["management"]
 categories: ["think"]
 draft: false
-featured_image: "/assets/img/huyenchip.webp"
+featured_image: "/assets/images/posts/huyenchip.webp"
 ---
 
 Lúc đầu cũng không định viết về Huyền Chip, nhưng bởi vì đã lỡ mua và lỡ

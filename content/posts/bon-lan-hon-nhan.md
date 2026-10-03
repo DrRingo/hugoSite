@@ -1,7 +1,8 @@
 ---
 title: "Bốn lần hôn nhân"
-author: ["Nguyễn Bình Thành"]
+author: ["Ringo Stark"]
 publishDate: 2020-08-29
+lastmod: 2026-10-03T12:47:04+07:00
 tags: ["notes"]
 categories: ["think"]
 draft: false

@@ -1,11 +1,12 @@
 ---
 title: "Bàn về thành công"
-author: ["Nguyễn Bình Thành"]
+author: ["Ringo Stark"]
 publishDate: 2026-04-26T20:35:00+07:00
+lastmod: 2026-10-03T12:47:04+07:00
 tags: ["philosophy"]
 categories: ["think"]
 draft: false
-featured_image: "/assets/img/fish/salmo-thymallus.jpg"
+featured_image: "/assets/images/posts/fish/salmo-thymallus.jpg"
 ---
 
 Thành công là giá trị đã được thương mại hoá. Giá trị là tiềm năng chưa được thương mại hoá, hoặc không muốn thương mại hoá.

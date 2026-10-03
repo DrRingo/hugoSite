@@ -1,7 +1,8 @@
 ---
 title: "Ringo Taylor"
-author: ["Nguyễn Bình Thành"]
+author: ["Ringo Stark"]
 publishDate: 2020-07-30
+lastmod: 2026-10-03T12:47:04+07:00
 tags: ["mathnotes"]
 categories: ["math"]
 draft: false

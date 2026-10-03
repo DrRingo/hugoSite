@@ -1,14 +1,15 @@
 ---
 title: "Đất mẹ không thể nuôi nổi những đứa con của mình"
-author: ["Nguyễn Bình Thành"]
+author: ["Ringo Stark"]
 publishDate: 2021-10-04
+lastmod: 2026-10-03T12:47:04+07:00
 tags: ["notes"]
 categories: ["think"]
 draft: false
 featured_image: "http://helen.drbinhthanh.com/data/img/datme.jpg"
 ---
 
-{{< figure src="http://helen.drbinhthanh.com/data/img/datme.jpg" caption="<span class=\"figure-number\">Figure 1: </span>Đất mẹ" >}}
+![](http://helen.drbinhthanh.com/data/img/datme.jpg)
 
 Chuyện này ai cũng biết rồi, thế nên người ta mới bỏ xứ đi làm culi, đủ
 thể loại, mạt hạng hay cao cấp phòng lạnh thì cũng chỉ là culi. Thế nên

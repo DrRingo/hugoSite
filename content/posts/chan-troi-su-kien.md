@@ -1,10 +1,11 @@
 ---
 title: "Chúng ta vừa vượt qua chân trời sự kiện"
-author: ["Nguyễn Bình Thành"]
+author: ["Ringo Stark"]
 publishDate: 2025-06-11T00:00:00+07:00
+lastmod: 2026-10-03T12:47:03+07:00
 categories: ["think"]
 draft: false
-featured_image: "/assets/img/fish/coryphaena-pentadactyla.jpg"
+featured_image: "/assets/images/posts/fish/coryphaena-pentadactyla.jpg"
 ---
 
 [The gentle singularity](https://blog.samaltman.com/the-gentle-singularity)

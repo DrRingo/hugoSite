@@ -1,11 +1,12 @@
 ---
 title: "Câu chuyện hành hương"
-author: ["Nguyễn Bình Thành"]
+author: ["Ringo Stark"]
 publishDate: 2024-05-19T19:06:00+07:00
+lastmod: 2026-10-03T12:47:03+07:00
 tags: ["budha"]
 categories: ["think"]
 draft: false
-featured_image: "/assets/img/balaomahabodi.jpeg"
+featured_image: "/assets/images/posts/balaomahabodi.jpeg"
 ---
 
 Mình sẽ bú chút fame, và nói về chuyện tu hành
@@ -22,4 +23,4 @@ Hình dưới là ở ngay ngôi chùa giác ngộ Mahabodi ấy, mình sau khi 
 
 <a id="figure--fig:laobabamahabodi"></a>
 
-{{< figure src="/assets/img/laobabamahabodi.jpeg" caption="<span class=\"figure-number\">Figure 1: </span>Bà lão ở chùa Maha Bohdi" >}}
+![](/assets/images/posts/laobabamahabodi.jpeg)

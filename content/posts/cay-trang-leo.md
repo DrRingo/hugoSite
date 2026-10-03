@@ -1,10 +1,11 @@
 ---
 title: "Chuyện một cái cây và viện triết học mùa hè"
-author: ["Nguyễn Bình Thành"]
+author: ["Ringo Stark"]
 publishDate: 2018-04-09
+lastmod: 2026-10-03T12:47:04+07:00
 categories: ["think"]
 draft: false
-featured_image: "/assets/img/myhomefront.jpg"
+featured_image: "/assets/images/posts/myhomefront.jpg"
 ---
 
 [Chuyện 1 cái cây]

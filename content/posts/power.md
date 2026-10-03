@@ -1,8 +1,9 @@
 ---
 title: "Cấu trúc của quyền lực"
-author: ["Nguyễn Bình Thành"]
+author: ["Ringo Stark"]
 publishDate: 2014-11-15T15:13:00+07:00
 expiryDate: 2024-01-01
+lastmod: 2026-10-03T12:47:03+07:00
 tags: ["management"]
 categories: ["think"]
 draft: false

@@ -1,7 +1,8 @@
 ---
 title: "Môn đồ và thánh đường"
-author: ["Nguyễn Bình Thành"]
+author: ["Ringo Stark"]
 publishDate: 2022-02-25
+lastmod: 2026-10-03T12:47:03+07:00
 tags: ["philosophy"]
 categories: ["think"]
 draft: false

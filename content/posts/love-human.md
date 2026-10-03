@@ -1,11 +1,12 @@
 ---
 title: "Tình yêu con người"
-author: ["Nguyễn Bình Thành"]
+author: ["Ringo Stark"]
 publishDate: 2021-02-20T22:21:00+07:00
+lastmod: 2026-10-03T12:47:03+07:00
 tags: ["medicine"]
 categories: ["think"]
 draft: false
-featured_image: "/assets/img/tinh_yeu_con_nguoi.jpg"
+featured_image: "/assets/images/posts/tinh_yeu_con_nguoi.jpg"
 ---
 
 Thưở mới xa nhà, ý tôi là cái thời năm nhất đại học ấy, như bất kì đứa

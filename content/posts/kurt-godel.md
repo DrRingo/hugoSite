@@ -1,11 +1,12 @@
 ---
 title: "Kurt Gödel và định lí bất toàn"
-author: ["Nguyễn Bình Thành"]
+author: ["Ringo Stark"]
 publishDate: 2019-05-20T09:22:00+07:00
+lastmod: 2026-10-03T12:47:04+07:00
 tags: ["mathnotes"]
 categories: ["math"]
 draft: false
-featured_image: "/assets/img/kurtgodel.png"
+featured_image: "/assets/images/posts/kurtgodel.png"
 ---
 
 Mấy hôm nay mình đang chơi game Assasin's Creed Odyssey, đóng vai một
