@@ -2,7 +2,7 @@
 title: "Chúng ta vừa vượt qua chân trời sự kiện"
 author: ["Ringo Stark"]
 publishDate: 2025-06-11T00:00:00+07:00
-lastmod: 2026-10-03T13:04:45+07:00
+lastmod: 2026-10-03T13:22:05+07:00
 categories: ["think"]
 draft: false
 featured_image: "/assets/images/posts/fish/coryphaena-pentadactyla.jpg"

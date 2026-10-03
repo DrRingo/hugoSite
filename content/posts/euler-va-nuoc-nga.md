@@ -2,7 +2,7 @@
 title: "Euler và nước Nga"
 author: ["Ringo Stark"]
 publishDate: 2024-10-26T00:00:00+07:00
-lastmod: 2026-10-03T13:04:47+07:00
+lastmod: 2026-10-03T13:22:06+07:00
 tags: ["mathnotes"]
 categories: ["math"]
 draft: false

@@ -2,7 +2,7 @@
 title: "Ringo Taylor"
 author: ["Ringo Stark"]
 publishDate: 2020-07-30
-lastmod: 2026-10-03T13:04:47+07:00
+lastmod: 2026-10-03T13:22:06+07:00
 tags: ["mathnotes"]
 categories: ["math"]
 draft: false

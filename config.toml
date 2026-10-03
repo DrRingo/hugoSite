@@ -20,6 +20,8 @@ name = "Maximilian de Cato"
 
 [params]
 description = "My personal blog and academic info"
+[params.author]
+name = "Maximilian de Cato"
 showFooterCredits = true
 math = true
 enableLaTeX = true
@@ -56,6 +58,8 @@ name = "About"
 weight = 4
 
 [markup]
+  [markup.goldmark.renderer]
+    unsafe = true
   [markup.highlight]
     codeFences = true
     guessSyntax = false
