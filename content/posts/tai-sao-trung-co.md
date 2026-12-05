@@ -2,14 +2,14 @@
 title: "Tại sao Trung Cổ"
 author: ["Ringo Stark"]
 publishDate: 2019-02-05
-lastmod: 2026-10-03T13:28:13+07:00
+lastmod: 2026-12-05T18:32:26+07:00
 tags: ["philosophy"]
 categories: ["think"]
 draft: false
 featured_image: "/assets/images/posts/flowerseller.jpg"
 ---
 
-![](/assets/images/posts/flowerseller.jpg)
+{{< figure src="/assets/images/posts/flowerseller.jpg" caption="<span class=\"figure-number\">Figure 1: </span>The flower seller" >}}
 
 Khi đọc về lịch sử trung cổ, tôi không khỏi đặt ra trong đầu một câu
 hỏi: tại sao thời kì này lại diễn ra, tại sao những người La Mã hùng

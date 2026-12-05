@@ -1,0 +1,41 @@
+{{- if gt .Paginator.TotalPages 1 -}}
+  <nav class="mx-pagination" aria-label="Pagination">
+    <ul class="mx-pagination__list">
+      {{- .Scratch.Set "paginator.ellipsed" false -}}
+      {{ if $.Paginator.HasPrev }}
+        <li>
+          <a href="{{ $.Paginator.Prev.URL }}" class="mx-page-link" rel="prev">&larr; Trước</a>
+        </li>
+      {{ end }}
+      {{- range $.Paginator.Pagers -}}
+        {{- $right := sub .TotalPages .PageNumber -}}
+        {{- $showNumber := or (le .PageNumber 1) (eq $right 0) -}}
+        {{- $showNumber := or $showNumber (and (gt .PageNumber (sub $.Paginator.PageNumber 2)) (lt .PageNumber (add $.Paginator.PageNumber 2))) -}}
+        {{- if $showNumber -}}
+          {{- $.Scratch.Set "paginator.ellipsed" false -}}
+          {{- $.Scratch.Set "paginator.shouldEllipse" false -}}
+        {{- else -}}
+          {{- $.Scratch.Set "paginator.shouldEllipse" (not ($.Scratch.Get "paginator.ellipsed")) -}}
+          {{- $.Scratch.Set "paginator.ellipsed" true -}}
+        {{- end -}}
+        {{- if $showNumber -}}
+          <li>
+            <a
+              href="{{ .URL }}"
+              {{ if eq . $.Paginator }}aria-current="page"{{ end }}
+              class="mx-page-link{{ if eq . $.Paginator }} is-current{{ end }}">
+              {{ .PageNumber }}
+            </a>
+          </li>
+        {{- else if ($.Scratch.Get "paginator.shouldEllipse") -}}
+          <li><span class="mx-page-link" aria-hidden="true">&hellip;</span></li>
+        {{- end -}}
+      {{- end -}}
+      {{ if $.Paginator.HasNext }}
+        <li>
+          <a href="{{ $.Paginator.Next.URL }}" class="mx-page-link" rel="next">Sau &rarr;</a>
+        </li>
+      {{ end }}
+    </ul>
+  </nav>
+{{- end -}}

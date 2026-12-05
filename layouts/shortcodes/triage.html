@@ -1,0 +1,152 @@
+{{- .Page.Store.Set "hasAlpine" true -}}
+{{- $id := .Get "id" | default (printf "tr-%d" .Ordinal) -}}
+{{- $title := .Get "title" | default "Hướng dẫn phân tầng" -}}
+{{- $badge := .Get "badge" | default "Sàng lọc" -}}
+<div class="org-widget org-triage" id="{{ $id }}" data-title="{{ $title | htmlEscape }}"
+     x-data="{
+       id: '{{ $id }}',
+       startId: '',
+       nodes: {},
+       results: {},
+       currentId: '',
+       resultObj: null,
+       history: [],
+       stepsLog: [],
+       backCount: 0,
+       startedAt: 0,
+       stepEnteredAt: 0,
+       ready: false,
+       init() {
+         try {
+           const d = JSON.parse(this.$refs.data.textContent || '{}');
+           this.id = d.id || this.id;
+           this.startId = d.start || '';
+           this.nodes = d.nodes || {};
+           this.results = d.results || {};
+           this.currentId = this.startId;
+           this.ready = !!(this.currentId && this.nodes[this.currentId]);
+           const now = Date.now();
+           this.startedAt = now;
+           this.stepEnteredAt = now;
+           if (typeof IntersectionObserver === 'function' && this.$el) {
+             const obs = new IntersectionObserver((entries) => {
+               if (entries.some(e => e.isIntersecting) && this.stepsLog.length === 0) {
+                 const ts = Date.now();
+                 this.startedAt = ts;
+                 this.stepEnteredAt = ts;
+                 obs.disconnect();
+               }
+             }, { threshold: 0.25 });
+             obs.observe(this.$el);
+           }
+         } catch (_) {}
+       },
+       get currentNode() { return this.nodes[this.currentId] || null; },
+       choose(opt) {
+         const now = Date.now();
+         const node = this.currentNode;
+         const stepDur = Math.max(1, now - (this.stepEnteredAt || this.startedAt || now));
+         const entry = {
+           step: this.stepsLog.length + 1,
+           action: 'choose',
+           node_id: this.currentId,
+           node_question: node ? (node.question || '') : '',
+           chosen_label: opt.label || '',
+           target_kind: opt.kind || '',
+           target_id: opt.target || '',
+           at: new Date(now).toISOString(),
+           duration_ms: stepDur
+         };
+         this.stepsLog.push(entry);
+         this.history.push(this.currentId);
+         this.stepEnteredAt = now;
+         if (opt.kind === 'result') {
+           this.resultObj = this.results[opt.target] || { id: opt.target, level: 'info', html: opt.target };
+           window.trackInteraction?.('triage', this.id, 'result', {
+             id: this.id,
+             title: (this.$el && this.$el.dataset.title) || '',
+             result: opt.target,
+             level: this.resultObj.level || 'info',
+             result_text: String(this.resultObj.text || this.resultObj.html || opt.target).replace(/<[^>]+>/g, '').slice(0, 600),
+             steps: this.stepsLog.slice(),
+             back_count: this.backCount,
+             started_at: new Date(this.startedAt || now).toISOString(),
+             completed_at: new Date(now).toISOString(),
+             total_duration_ms: Math.max(1, now - (this.startedAt || now))
+           });
+         } else {
+           this.resultObj = null;
+           this.currentId = opt.target;
+           window.trackInteraction?.('triage', this.id, 'step', {
+             id: this.id,
+             step: entry.step,
+             node_id: entry.node_id,
+             node_question: entry.node_question,
+             chosen_label: entry.chosen_label,
+             next_node_id: opt.target,
+             duration_ms: stepDur,
+             steps: this.stepsLog.slice()
+           });
+         }
+       },
+       back() {
+         if (!this.history.length) return;
+         const now = Date.now();
+         const prevId = this.history.pop();
+         const fromRef = this.resultObj ? ('result:' + (this.resultObj.id || '')) : this.currentId;
+         this.backCount += 1;
+         this.stepsLog.push({
+           step: this.stepsLog.length + 1,
+           action: 'back',
+           from_id: fromRef,
+           to_node: prevId,
+           at: new Date(now).toISOString(),
+           duration_ms: Math.max(1, now - (this.stepEnteredAt || now))
+         });
+         this.resultObj = null;
+         this.currentId = prevId;
+         this.stepEnteredAt = now;
+       },
+       resetTree() {
+         this.history = [];
+         this.stepsLog = [];
+         this.backCount = 0;
+         const now = Date.now();
+         this.startedAt = now;
+         this.stepEnteredAt = now;
+         this.resultObj = null;
+         this.currentId = this.startId;
+       }
+     }">
+  {{ .Inner }}
+  <div class="org-widget-header">
+    <span>{{ $title }}</span>
+    <span class="org-widget-badge" x-text="ready ? ('Bước ' + (history.length + 1)) : '{{ $badge }}'">{{ $badge }}</span>
+  </div>
+  <div x-show="ready" x-cloak>
+    <template x-if="!resultObj && currentNode">
+      <div>
+        <p class="org-triage-question" x-text="currentNode.question"></p>
+        <div class="org-triage-options">
+          <template x-for="(opt, idx) in currentNode.options" :key="idx">
+            <button type="button" class="org-triage-opt" @click="choose(opt)">
+              <span x-text="opt.label"></span>
+              <svg class="org-triage-opt-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </template>
+        </div>
+      </div>
+    </template>
+    <template x-if="resultObj">
+      <div class="org-triage-result" :class="'org-triage-result--' + (resultObj.level || 'info')">
+        <div x-html="resultObj.html || resultObj.text"></div>
+      </div>
+    </template>
+    <div class="org-triage-nav" x-show="history.length > 0 || resultObj">
+      <button type="button" class="org-btn org-btn-secondary" x-show="history.length > 0" @click="back()">Quay lại</button>
+      <button type="button" class="org-btn org-btn-secondary" @click="resetTree()">Bắt đầu lại</button>
+    </div>
+  </div>
+</div>

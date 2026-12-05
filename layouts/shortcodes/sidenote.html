@@ -1,0 +1,15 @@
+{{- $type := .Get "type" | default "sn" -}}
+{{- $title := .Get "title" | default "" -}}
+{{- $mark := .Get "mark" | default "Ghi chú" -}}
+{{- if eq $mark "" }}{{ $mark = "Ghi chú" }}{{ end -}}
+{{- $body := trim .Inner " \n\r\t" -}}
+{{- $isBox := in (slice "sinfo" "swarn" "srem" "rem" "def" "warn") $type -}}
+{{- if $isBox -}}
+<aside class="org-sidenote-box org-sidenote-box--{{ $type }}">
+  {{- if $title }}<div class="org-widget-header"><span>{{ $title }}</span></div>{{ end -}}
+  <div class="org-widget-body">{{ $body | $.Page.RenderString }}</div>
+</aside>
+{{- else -}}
+{{- .Page.Store.Set "hasAlpine" true -}}
+<span class="org-sidenote-inline" x-data="orgPopover" x-on:click.outside="close()" x-on:resize.window="reposition()"><button type="button" class="org-sidenote-trigger" x-ref="trig" x-on:click="toggle()" x-on:keydown.escape.window="close()" x-bind:aria-expanded="open.toString()">{{ $mark }}</button><span class="org-sidenote-popover" x-ref="pop" x-bind:class="{ 'is-above': above }" x-show="open" x-cloak><span class="org-popover-head"><strong>{{ $title | default $mark }}</strong><button type="button" class="org-popover-close" aria-label="Đóng" x-on:click.stop="close()">×</button></span><span>{{ $body | $.Page.RenderString }}</span></span></span>
+{{- end -}}

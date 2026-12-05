@@ -1,0 +1,48 @@
+{{- .Page.Store.Set "hasAlpine" true -}}
+{{- $title := .Get "title" | default "Tính ngày dự sinh & tuổi thai" -}}
+{{- $badge := .Get "badge" | default "Công cụ" -}}
+{{- $note := trim .Inner " \n\r\t" -}}
+<div class="org-widget org-calc org-calc-edd"
+     x-data="{
+       lmp: '',
+       get summary() {
+         if (!this.lmp) return null;
+         const d0 = new Date(this.lmp + 'T00:00:00');
+         if (Number.isNaN(d0.getTime())) return null;
+         const edd = new Date(d0.getTime() + 280 * 86400000);
+         const now = new Date();
+         const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+         const diffDays = Math.floor((today.getTime() - d0.getTime()) / 86400000);
+         const weeks = Math.floor(diffDays / 7);
+         const remDays = ((diffDays % 7) + 7) % 7;
+         return {
+           eddText: edd.toLocaleDateString('vi-VN'),
+           gaText: diffDays >= 0 ? (weeks + ' tuần ' + remDays + ' ngày') : 'Chưa tới mốc kinh cuối'
+         };
+       }
+     }">
+  <div class="org-widget-header">
+    <span>{{ $title }}</span>
+    {{- if $badge }}<span class="org-widget-badge">{{ $badge }}</span>{{ end -}}
+  </div>
+  <div class="org-calc-grid">
+    <div class="org-calc-field">
+      <label>Ngày đầu kỳ kinh cuối (LMP)</label>
+      <input type="date" class="org-calc-input" x-model="lmp">
+    </div>
+  </div>
+  <div class="org-calc-result" x-show="summary" x-cloak>
+    <div class="org-calc-stat">
+      <span class="org-calc-stat-label">Ngày dự sinh (Naegele)</span>
+      <span class="org-calc-stat-val" x-text="summary?.eddText"></span>
+    </div>
+    <div class="org-calc-stat">
+      <span class="org-calc-stat-label">Tuổi thai ước tính hôm nay</span>
+      <span class="org-calc-stat-val" x-text="summary?.gaText"></span>
+    </div>
+  </div>
+  <noscript><p>Công thức Naegele: Ngày dự sinh = Ngày đầu kỳ kinh cuối + 280 ngày.</p></noscript>
+  {{- if $note }}
+  <div class="org-calc-note">{{ $note | $.Page.RenderString }}</div>
+  {{- end }}
+</div>

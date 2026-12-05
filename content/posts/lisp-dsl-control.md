@@ -2,7 +2,7 @@
 title: "Lisp như lớp điều khiển: vượt lên trên DSL"
 author: ["Ringo Stark"]
 publishDate: 2026-01-06T14:02:00+07:00
-lastmod: 2026-10-03T13:28:13+07:00
+lastmod: 2026-12-05T18:32:25+07:00
 categories: ["shell"]
 draft: false
 featured_image: "/assets/images/posts/lisp-dsl.png"
@@ -18,24 +18,24 @@ Một hướng tiếp cận khác bền vững hơn là **không tạo DSL độ
 
 <a id="figure--fig:lisp-dsl"></a>
 
-![](/assets/images/posts/lisp-control.jpg)
+{{< figure src="/assets/images/posts/lisp-control.jpg" caption="<span class=\"figure-number\">Figure 1: </span>Lisp như là một lớp điều khiển cho những thứ phức tạp không rõ ràng" >}}
 
 
 ## 2. Vấn đề cốt lõi của DSL {#vấn-đề-cốt-lõi-của-dsl}
 
 DSL thường gặp các vấn đề sau:
 
-    Phải thiết kế cú pháp, parser, runtime
-    Khóa abstraction quá sớm
-    Khó escape xuống tầng thấp
-    Tách rời khỏi ngôn ngữ chủ
-    Chi phí bảo trì cao hơn giá trị mang lại
+-   Phải thiết kế cú pháp, parser, runtime
+-   Khóa abstraction quá sớm
+-   Khó escape xuống tầng thấp
+-   Tách rời khỏi ngôn ngữ chủ
+-   Chi phí bảo trì cao hơn giá trị mang lại
 
 DSL phù hợp khi:
 
-    người dùng không phải lập trình viên
-    abstraction cần cố định
-    cú pháp cần kiểm soát chặt
+-   người dùng không phải lập trình viên
+-   abstraction cần cố định
+-   cú pháp cần kiểm soát chặt
 
 Nhưng trong các hệ thống còn đang _suy nghĩ_, _thử nghiệm_, _tiến hóa_, DSL trở thành lực cản.
 
@@ -46,15 +46,15 @@ Nhưng trong các hệ thống còn đang _suy nghĩ_, _thử nghiệm_, _tiến
 
 Lisp không được dùng để “thay thế” ngôn ngữ hay hệ thống gốc. Lisp phát huy sức mạnh lớn nhất khi:
 
-    đứng _trên_ hệ thống khác
-    không che giấu hoàn toàn chi tiết
-    luôn giữ đường can thiệp sâu
+-   đứng _trên_ hệ thống khác
+-   không che giấu hoàn toàn chi tiết
+-   luôn giữ đường can thiệp sâu
 
 Đặc trưng quan trọng:
 
-    code = data → dễ phân tích, sinh, biến đổi
-    macro → gom pattern mà không đóng abstraction
-    REPL → suy nghĩ trực tiếp trên hệ đang chạy
+-   code = data → dễ phân tích, sinh, biến đổi
+-   macro → gom pattern mà không đóng abstraction
+-   REPL → suy nghĩ trực tiếp trên hệ đang chạy
 
 Lisp không tạo một ngôn ngữ mới, mà tạo **khả năng suy nghĩ có thể lập trình được**.
 
@@ -68,21 +68,21 @@ Lisp không tạo một ngôn ngữ mới, mà tạo **khả năng suy nghĩ có
 
 Ví dụ:
 
-    CLI tools (curl, ffmpeg, yt-dlp, ugrep...)
-    GUI app không có API (automation)
-    phần mềm đóng / đen hộp
+-   CLI tools (curl, ffmpeg, yt-dlp, ugrep...)
+-   GUI app không có API (automation)
+-   phần mềm đóng / đen hộp
 
 Các hệ này:
 
-    có hàng trăm tuỳ chọn
-    logic bị dồn nén trong flag / thao tác
-    không có abstraction tự nhiên
+-   có hàng trăm tuỳ chọn
+-   logic bị dồn nén trong flag / thao tác
+-   không có abstraction tự nhiên
 
 Lisp ở đây:
 
-    gom option thành khái niệm
-    định nghĩa workflow, policy
-    giữ escape hatch đầy đủ
+-   gom option thành khái niệm
+-   định nghĩa workflow, policy
+-   giữ escape hatch đầy đủ
 
 → Đây là nơi DSL truyền thống thất bại, Lisp tạo đòn bẩy lớn.
 
@@ -93,19 +93,19 @@ Lisp ở đây:
 
 Ví dụ:
 
-    Python (NumPy, SciPy, pandas)
-    C / C++ / solver / simulator
+-   Python (NumPy, SciPy, pandas)
+-   C / C++ / solver / simulator
 
 Nguyên tắc:
 
-    engine chỉ nên làm tính toán
-    logic nghiệp vụ, chiến lược, kịch bản nằm ở ngoài
+-   engine chỉ nên làm tính toán
+-   logic nghiệp vụ, chiến lược, kịch bản nằm ở ngoài
 
 Lisp đóng vai trò:
 
-    điều phối
-    xây strategy
-    mô hình hóa quyết định
+-   điều phối
+-   xây strategy
+-   mô hình hóa quyết định
 
 Engine không cần biết Lisp tồn tại.
 
@@ -116,22 +116,22 @@ Engine không cần biết Lisp tồn tại.
 
 Mẫu hình chung:
 
-    **Lisp**: control plane
-        logic
-        policy
-        orchestration
-        retry, fallback
+-   **Lisp**: control plane
+    -   logic
+    -   policy
+    -   orchestration
+    -   retry, fallback
 
-    **Hệ thống gốc**: data / action plane
-        tính toán
-        thao tác cụ thể
-        side-effect
+-   **Hệ thống gốc**: data / action plane
+    -   tính toán
+    -   thao tác cụ thể
+    -   side-effect
 
 Ví dụ:
 
-    Lisp → Python (tài chính)
-    Lisp → AutoHotkey (GUI automation)
-    Lisp → CLI tools
+-   Lisp → Python (tài chính)
+-   Lisp → AutoHotkey (GUI automation)
+-   Lisp → CLI tools
 
 ---
 
@@ -140,10 +140,10 @@ Ví dụ:
 
 Trật tự bền vững:
 
-    Function + data thuần
-    Gom pattern bằng macro nhỏ
-    Naming ổn định
-    **Nếu cần → DSL tự nhiên xuất hiện**
+1.  Function + data thuần
+2.  Gom pattern bằng macro nhỏ
+3.  Naming ổn định
+4.  **Nếu cần → DSL tự nhiên xuất hiện**
 
 Không bao giờ bắt đầu từ DSL.
 
@@ -154,11 +154,11 @@ DSL, nếu có, là kết quả cuối -- không phải điểm xuất phát.
 
 ## 7. Nguyên tắc thiết kế khi dùng Lisp làm lớp điều khiển {#nguyên-tắc-thiết-kế-khi-dùng-lisp-làm-lớp-điều-khiển}
 
-    Không che giấu hoàn toàn hệ thống bên dưới
-    Luôn giữ đường gọi trực tiếp primitive
-    Ưu tiên data hơn cú pháp
-    Macro chỉ dùng khi pattern đã rõ
-    Escape hatch là bắt buộc
+-   Không che giấu hoàn toàn hệ thống bên dưới
+-   Luôn giữ đường gọi trực tiếp primitive
+-   Ưu tiên data hơn cú pháp
+-   Macro chỉ dùng khi pattern đã rõ
+-   Escape hatch là bắt buộc
 
 Lisp tốt nhất khi abstraction **mở**, không đóng.
 

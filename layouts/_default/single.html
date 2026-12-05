@@ -1,115 +1,113 @@
 {{ define "main" }}
+  {{ $enableToc := not (.Params.disableToC | default false) }}
+  {{ $showToc := and $enableToc (in .TableOfContents "<ul") }}
 
-    <div class="post-list-container post-list-container-shadow">
-        <div class="post">
-            {{ $post_class := "post-head-wrapper-text-only"}}
-            {{ $featured_image := .Params.featured_image }}
-            {{ if $featured_image }}
-                {{ $post_class = "post-head-wrapper"}}
+  {{ $rawImg := .Params.featured_image | default .Params.featureimage }}
+  {{ $coverURL := "" }}
+  {{ if and $rawImg (not (strings.HasSuffix $rawImg "/")) (strings.HasPrefix $rawImg "/") }}
+    {{ $clean := strings.TrimPrefix "/" $rawImg }}
+    {{ $res := .Resources.GetMatch $rawImg }}
+    {{ if not $res }}{{ $res = resources.Get $clean }}{{ end }}
+    {{ if not $res }}{{ $res = resources.Get (strings.TrimPrefix "assets/" $clean) }}{{ end }}
+    {{ if $res }}
+      {{ $coverURL = $res.RelPermalink }}
+    {{ else if fileExists (printf "static/%s" $clean) }}
+      {{ $coverURL = $rawImg }}
+    {{ end }}
+  {{ end }}
+
+  <article>
+    <header class="mx-article-header">
+      <nav class="mx-breadcrumbs" aria-label="Breadcrumb">
+        <a href="{{ "/" | relLangURL }}">Trang chủ</a>
+        {{ if eq .Section "posts" }}
+          <span aria-hidden="true">/</span>
+          <a href="{{ "/posts/" | relLangURL }}">Archive</a>
+        {{ end }}
+      </nav>
+
+      <h1 class="mx-article-title">{{ .Title }}</h1>
+
+      {{ with .Params.description }}
+        <p class="mx-article-subtitle">{{ . }}</p>
+      {{ end }}
+
+      <div class="mx-article-meta">
+        {{ if .Params.date }}
+          <time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "2006-01-02" }}</time>
+        {{ end }}
+
+        {{ if and (.Site.Params.enableReadingTime | default true) (gt .ReadingTime 0) }}
+          <span>· {{ .ReadingTime }} phút đọc</span>
+        {{ end }}
+
+        {{ with .Params.categories }}
+          {{ $cats := cond (reflect.IsSlice .) . (slice .) }}
+          {{ range $cats }}
+            {{ if ne . "page" }}
+              <a href="{{ "/categories/" | relLangURL }}{{ . | urlize }}/" class="mx-tag-pill mx-tag-pill--cat">{{ . }}</a>
             {{ end }}
+          {{ end }}
+        {{ end }}
 
-            <div class="{{$post_class}}"
-                {{ if $featured_image }}
-                    {{ $image := .Resources.GetMatch (.Params.featured_image) }}
-                    {{ if $image }}
-                    style="background-image: url('{{$image.RelPermalink }}')"
-                    {{ else }}
-                    style="background-image: url('{{ $featured_image | absURL}}')"
-                    {{ end }}
-                {{ end }}
-            >
-                <div class="post-title">
-                    {{ .Title }}
-                    {{ if .Params.description }}
-                    <div class="post-subtitle">
-                        {{ .Params.description }}
-                    </div>
-                    {{ end }}
-                    <div class="post-meta">
-                        {{ if .Params.date}}
-                        <time itemprop="datePublished">
-                            {{ i18n "format_date_tosec" .PublishDate }}
-                        </time>
-                        {{ end }}
+        {{ with .Params.tags }}
+          {{ $tags := cond (reflect.IsSlice .) . (slice .) }}
+          {{ range $tags }}
+            {{ if ne . "page" }}
+              <a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/" class="mx-tag-pill">#{{ . }}</a>
+            {{ end }}
+          {{ end }}
+        {{ end }}
+      </div>
+    </header>
 
-                        {{ if .Params.categories }}
-                            <i class="material-icons" style="">folder</i>
-                            {{ range (cond (reflect.IsSlice .Params.categories) .Params.categories (slice .Params.categories)) }}
-                                <a href="{{ "/categories/" | relLangURL }}{{ . | urlize }}">{{ . }}</a>
-                                &nbsp;
-                            {{ end }}
-                        {{ end }}
+    <div class="mx-rule-triple" aria-hidden="true"></div>
 
-                        {{ if gt .Params.tags 0 }}
-                            <i class="material-icons" style="">label</i>
-                            {{ range .Params.tags }}
-                                <a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">{{ . }}</a>
-                                &nbsp;
-                            {{ end }}
-                        {{ end }}
-                        {{ if .Site.Params.enableReadingTime }}
-                            <i class="material-icons" style="">schedule</i>
-                            {{ $readTime := mul (div (countwords .Content) 220.0) 60 }}
+    {{ with $coverURL }}
+      <figure class="mx-article-cover">
+        <img src="{{ . }}" alt="{{ $.Title | plainify }}" loading="eager">
+      </figure>
+    {{ end }}
 
-                            {{ $minutes := math.Floor (div $readTime 60) }}
-                            {{ $seconds := mod $readTime 60 }}
+    <div class="mx-article-layout{{ if not $showToc }} mx-article-layout--no-toc{{ end }}">
+      {{ if $showToc }}
+        <aside class="mx-article-toc" aria-label="Mục lục bài viết">
+          {{ partial "toc.html" . }}
+        </aside>
+      {{ end }}
 
-                            {{ if gt $minutes 0}}
-                            {{ $minutes }} {{ cond (eq $minutes 1) "minute" "min" }}
-                            {{ end }}
-                            {{ $seconds }} {{ cond (eq $seconds 1) "second" "s" }}.
-                        {{ end }}
-                    </div>
-                </div>
-            </div>
-            
-            <div class="post-body-wrapper">
-                {{ if .Params.enableVue }}
-                <div class="post-body">
-                {{ else }}
-                <div class="post-body" v-pre>
-                {{ end }}
-                    {{.Content}}
-                    {{ if not .Lastmod.IsZero }}
-                    <HR width="100%" id="EOF">
-		    <p style="color:#777;">{{ i18n "last_mod_on" .Page.Lastmod }}</p>
-                    {{ end }}
-                </div>
-            </div>
-            
-            
-            <nav class="post-pagination">
-
-                {{if .Next}}
-                <a class="newer-posts" href="{{.Next.RelPermalink}}">
-			{{ i18n "next_link" }}<br>{{.Next.Title}}
-                </a>
-                {{else}}
-                <a class="newer-posts">
-			{{ i18n "next_link" }}<br>{{ i18n "no_newer_posts"}}
-                </a>
-                {{end}}
-                
-                {{if .Prev}}
-                <a class="older-posts" href="{{.Prev.RelPermalink}}">
-			{{ i18n "prev_link" }}<br>{{.Prev.Title}}
-                </a>
-                {{else}}
-                <a class="older-posts">
-			{{ i18n "prev_link" }}<br>{{ i18n "no_older_posts" }}
-                </a>
-                {{end}}
-            </nav>
-            <div class="post-comment-wrapper">
-                {{ if eq .Params.comment false }}
-                <p style="opacity: 0.6" align="center">
-                    <small>{{ i18n "comments_disabled" }}</small>
-                </p>
-                {{ else }}
-                {{- partial "comment.html" . -}}
-                {{ end }}
-            </div>
+      <div class="mx-article-main">
+        <div class="mx-prose">
+          {{ .Content }}
         </div>
+
+        {{ if not .Lastmod.IsZero }}
+          <p class="mx-lastmod">Cập nhật lần cuối: {{ .Lastmod.Format "2006-01-02" }}</p>
+        {{ end }}
+      </div>
     </div>
 
+    {{ if eq .Section "posts" }}
+      <div class="mx-article-footer">
+        <div class="mx-rule-double" aria-hidden="true"></div>
+        <nav class="mx-article-pager" aria-label="Điều hướng bài viết">
+          {{ with .PrevInSection }}
+            <a class="mx-pager-card" href="{{ .RelPermalink }}">
+              <span class="mx-pager-card__label">&larr; Bài trước</span>
+              <span class="mx-pager-card__title">{{ .Title }}</span>
+            </a>
+          {{ else }}
+            <div></div>
+          {{ end }}
+
+          {{ with .NextInSection }}
+            <a class="mx-pager-card mx-pager-card--next" href="{{ .RelPermalink }}">
+              <span class="mx-pager-card__label">Bài tiếp theo &rarr;</span>
+              <span class="mx-pager-card__title">{{ .Title }}</span>
+            </a>
+          {{ end }}
+        </nav>
+      </div>
+    {{ end }}
+  </article>
 {{ end }}

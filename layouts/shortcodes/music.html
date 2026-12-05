@@ -1,0 +1,83 @@
+{{- $svg := .Get "svg" | default "" -}}
+{{- $audio := .Get "audio" | default "" -}}
+{{- $caption := .Get "caption" | default "" -}}
+{{- $id := .Get "id" | default (printf "music-%d" .Ordinal) -}}
+{{- $mode := .Get "mode" | default "figure" -}}
+{{- if $audio -}}
+  {{- .Page.Store.Set "hasAlpine" true -}}
+{{- end -}}
+{{- if eq $mode "inline" -}}
+<span class="org-music-inline"
+      x-data="{
+        id: '{{ $id }}',
+        playing: false,
+        toggle() {
+          const a = this.$refs.audio;
+          if (!a) return;
+          if (this.playing) { a.pause(); this.playing = false; }
+          else {
+            window.dispatchEvent(new CustomEvent('org:music-play', { detail: { id: this.id } }));
+            a.play();
+            this.playing = true;
+          }
+        },
+        pause() {
+          if (this.$refs.audio) { this.$refs.audio.pause(); }
+          this.playing = false;
+        }
+      }"
+      @org:music-play.window="if ($event.detail.id !== id) pause()">
+  {{- if $svg }}<img src="{{ $svg }}" alt="Âm nhạc" loading="lazy">{{ end -}}
+  {{- if $audio -}}
+  <audio x-ref="audio" src="{{ $audio }}" preload="none" @ended="playing = false"></audio>
+  <button type="button" class="org-btn" style="padding:0.15rem 0.45rem;font-size:0.78em;" @click="toggle()" x-text="playing ? '❚❚' : '▶'">▶</button>
+  {{- end -}}
+</span>
+{{- else -}}
+<figure id="{{ $id }}" class="org-widget org-music-card"
+        x-data="{
+          id: '{{ $id }}',
+          playing: false,
+          currentTime: 0,
+          duration: 0,
+          toggle() {
+            const a = this.$refs.audio;
+            if (!a) return;
+            if (this.playing) { a.pause(); this.playing = false; }
+            else {
+              window.dispatchEvent(new CustomEvent('org:music-play', { detail: { id: this.id } }));
+              a.play();
+              this.playing = true;
+              window.trackInteraction?.('music_play', { id: this.id });
+            }
+          },
+          pause() {
+            if (this.$refs.audio) { this.$refs.audio.pause(); }
+            this.playing = false;
+          },
+          seek(ev) {
+            if (this.$refs.audio) { this.$refs.audio.currentTime = parseFloat(ev.target.value); }
+          }
+        }"
+        @org:music-play.window="if ($event.detail.id !== id) pause()">
+  {{- if $audio -}}
+  <div class="org-music-controls">
+    <button type="button" class="org-btn" @click="toggle()" x-text="playing ? '❚❚ Tạm dừng' : '▶ Nghe đoạn nhạc'">▶ Nghe đoạn nhạc</button>
+    <input type="range" min="0" :max="duration || 1" step="0.1" :value="currentTime" @input="seek($event)" style="flex:1;min-width:8rem;" aria-label="Tiến độ âm thanh">
+    <audio x-ref="audio" src="{{ $audio }}" preload="metadata"
+           @loadedmetadata="duration = $el.duration || 0"
+           @timeupdate="currentTime = $el.currentTime || 0"
+           @ended="playing = false"></audio>
+  </div>
+  <noscript><audio controls src="{{ $audio }}" style="width:100%;margin-bottom:0.5rem;"></audio></noscript>
+  {{- end -}}
+  {{- if $svg -}}
+  <div class="org-music-score-wrap">
+    <img src="{{ $svg }}" alt="{{ $caption | default "Bản nhạc" }}" loading="lazy">
+  </div>
+  {{- end -}}
+  {{- if $caption -}}
+  <figcaption style="margin-top:0.65rem;font-size:0.9em;color:var(--org-muted);">{{ $caption }}</figcaption>
+  {{- end -}}
+</figure>
+{{- end -}}

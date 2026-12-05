@@ -1,0 +1,10 @@
+{{ define "main" }}
+  <section class="mx-page-header">
+    <h1 class="mx-page-title">404 — Không tìm thấy trang</h1>
+    <p class="mx-page-lead">Đường dẫn bạn truy cập không tồn tại hoặc đã được di chuyển.</p>
+    <div class="mx-actions" style="margin-top: 1.5rem;">
+      <a href="{{ "/" | relLangURL }}" class="mx-btn mx-btn--primary">Về trang chủ</a>
+      <a href="{{ "/posts/" | relLangURL }}" class="mx-btn mx-btn--secondary">Xem kho bài viết</a>
+    </div>
+  </section>
+{{ end }}

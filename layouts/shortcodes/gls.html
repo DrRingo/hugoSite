@@ -1,0 +1,9 @@
+{{- $id := .Get "id" | default "" -}}
+{{- $term := .Get "term" | default $id -}}
+{{- $desc := .Get "desc" | default "" -}}
+{{- if $desc -}}
+  {{- .Page.Store.Set "hasAlpine" true -}}
+  <span class="org-gls-wrap" x-data="orgPopover" x-on:click.outside="close()" x-on:resize.window="reposition()"><button type="button" class="org-gls-term" x-ref="trig" x-on:click="toggle()" x-on:keydown.escape.window="close()" x-bind:aria-expanded="open.toString()" title="{{ $desc }}">{{ $term }}</button><span class="org-gls-popover" x-ref="pop" x-bind:class="{ 'is-above': above }" x-show="open" x-cloak><span class="org-popover-head"><strong>{{ $term }}</strong><button type="button" class="org-popover-close" aria-label="Đóng" x-on:click.stop="close()">×</button></span><span>{{ $desc }}</span>{{ if $id }}<span class="org-popover-actions"><a href="#gls-{{ $id }}" x-on:click="close()">Xem bảng thuật ngữ</a></span>{{ end }}</span></span>
+{{- else -}}
+  <span class="org-gls-term" id="gls-ref-{{ $id }}">{{ $term }}</span>
+{{- end -}}

@@ -1,0 +1,82 @@
+{{- .Page.Store.Set "hasAlpine" true -}}
+{{- $id := .Get "id" | default (printf "chk-%d" .Ordinal) -}}
+{{- $title := .Get "title" | default "Bảng kiểm" -}}
+{{- $badge := .Get "badge" | default "Danh sách" -}}
+<div class="org-widget org-checklist" id="{{ $id }}" data-title="{{ $title | htmlEscape }}"
+     x-data="{
+       id: '{{ $id }}',
+       items: [],
+       startedAt: 0,
+       ready: false,
+       init() {
+         try {
+           this.startedAt = Date.now();
+           const raw = JSON.parse(this.$refs.data.textContent || '{}');
+           this.id = raw.id || this.id;
+           const base = Array.isArray(raw.items) ? raw.items : [];
+           let saved = null;
+           try { saved = JSON.parse(localStorage.getItem('org-chk-' + this.id) || 'null'); } catch (_) {}
+           this.items = base.map((it, i) => ({
+             label: it.label,
+             checked: Array.isArray(saved) && typeof saved[i] === 'boolean' ? saved[i] : !!it.checked
+           }));
+           this.ready = true;
+         } catch (_) {}
+       },
+       get doneCount() { return this.items.filter(it => it.checked).length; },
+       get progressPct() { return this.items.length ? Math.round((this.doneCount / this.items.length) * 100) : 0; },
+       save() {
+         try { localStorage.setItem('org-chk-' + this.id, JSON.stringify(this.items.map(it => !!it.checked))); } catch (_) {}
+       },
+       toggle(idx) {
+         const now = Date.now();
+         this.items[idx].checked = !this.items[idx].checked;
+         this.save();
+         window.trackInteraction?.('checklist', this.id, 'toggle', {
+           id: this.id,
+           title: (this.$el && this.$el.dataset.title) || '',
+           item_index: idx,
+           item_label: this.items[idx].label || '',
+           checked: this.items[idx].checked,
+           completed: this.doneCount,
+           total: this.items.length,
+           elapsed_ms: this.startedAt ? Math.max(1, now - this.startedAt) : 0,
+           at: new Date(now).toISOString()
+         });
+       },
+       resetAll() {
+         const before = this.doneCount;
+         this.items.forEach(it => { it.checked = false; });
+         this.save();
+         this.startedAt = Date.now();
+         window.trackInteraction?.('checklist', this.id, 'reset', {
+           id: this.id,
+           title: (this.$el && this.$el.dataset.title) || '',
+           completed_before: before,
+           total: this.items.length,
+           at: new Date().toISOString()
+         });
+       }
+     }">
+  {{ .Inner }}
+  <div class="org-widget-header">
+    <span>{{ $title }}</span>
+    <span class="org-widget-badge" x-show="ready" x-cloak x-text="doneCount + '/' + items.length + ' (' + progressPct + '%)'">{{ $badge }}</span>
+  </div>
+  <div x-show="ready" x-cloak>
+    <div class="org-progress-bar" role="progressbar" :aria-valuenow="progressPct" aria-valuemin="0" aria-valuemax="100">
+      <div class="org-progress-fill" :style="'width:' + progressPct + '%'"></div>
+    </div>
+    <ul class="org-checklist-items">
+      <template x-for="(item, idx) in items" :key="idx">
+        <li class="org-checklist-item" :class="{ 'is-done': item.checked }" @click="toggle(idx)">
+          <input type="checkbox" :checked="item.checked" @click.stop="toggle(idx)" :aria-label="item.label">
+          <span x-text="item.label"></span>
+        </li>
+      </template>
+    </ul>
+    <div class="org-checklist-actions" x-show="doneCount > 0">
+      <button type="button" class="org-btn org-btn-secondary" @click="resetAll()">Đặt lại</button>
+    </div>
+  </div>
+</div>

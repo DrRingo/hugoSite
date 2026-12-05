@@ -2,35 +2,40 @@ baseurl = "/"
 contentdir = "content"
 publishdir = "public"
 
-canonifyurls = true
+canonifyurls = false
 relativeURLS = false
 
 theme = "diary"
 title = "Maximilian's writing"
-languageCode = "vi-vn"
+locale = "vi"
 summaryLength = 42
 
-copyright = "Maximilian de Cato, writing with love, 2024"
+copyright = "Maximilian de Cato"
 
 googleAnalytics = "G-QTXQ4E3BWF"
 
+[pagination]
+  pagerSize = 10
 
 [author]
 name = "Maximilian de Cato"
 
 [params]
-description = "My personal blog and academic info"
-[params.author]
-name = "Maximilian de Cato"
-showFooterCredits = true
+description = "Ghi chú học thuật, lập trình hàm Lisp/Clojure, toán học ứng dụng và triết học."
+subtitle = "Lisp · Math · Philosophy"
+lead = "Không gian lưu trữ các ghi chú kỹ thuật, lập trình hàm, toán học ứng dụng và những suy tư về văn hóa, triết học."
+telemetryEndpoint = ""
+formApiEndpoint = ""
 math = true
 enableLaTeX = true
 useIcon = true
 enableReadingTime = true
-favicon = "assets/images/ui/ringochrysanthemum.ico"
-# walineServer = "https://waline-comment-jade-zeta.vercel.app/"
+showFooterCredits = false
+favicon = "/assets/images/ui/ringochrysanthemum.ico"
 
-# googleSearchCode = "83a0b058839eb4182"
+[params.author]
+name = "Maximilian de Cato"
+image = "/assets/images/ui/drringo.jpg"
 
 [outputFormats]
 [outputFormats.RSS]

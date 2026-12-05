@@ -1,0 +1,75 @@
+{{/* Conditional Loader for Interactive Org Widgets: 0 KB JS on plain-text pages */}}
+{{ if .Page.Store.Get "hasAlpine" }}
+  {{ $algorithm := .Site.Params.fingerprintAlgorithm | default "sha256" }}
+  {{ with resources.Get "js/org-telemetry.js" }}
+    {{ $telemetry := . | resources.Minify | resources.Fingerprint $algorithm }}
+    <script
+      defer
+      type="text/javascript"
+      src="{{ $telemetry.RelPermalink }}"
+      integrity="{{ $telemetry.Data.Integrity }}"
+      data-telemetry-endpoint="{{ site.Params.telemetryEndpoint | default "" }}"
+    ></script>
+  {{ end }}
+  {{ if .Page.Store.Get "hasBbForm" }}
+    {{ with resources.Get "js/bb-form-alpine.js" }}
+      {{ $bbform := . | resources.Minify | resources.Fingerprint $algorithm }}
+      <script
+        defer
+        type="text/javascript"
+        src="{{ $bbform.RelPermalink }}"
+        integrity="{{ $bbform.Data.Integrity }}"
+      ></script>
+    {{ end }}
+  {{ end }}
+  <script>
+    document.addEventListener("alpine:init", function () {
+      if (!window.Alpine || typeof window.Alpine.data !== "function") return;
+      window.Alpine.data("orgPopover", function () {
+        return {
+          open: false,
+          above: false,
+          toggle: function () {
+            this.open = !this.open;
+            if (this.open) this.$nextTick(this.place.bind(this));
+          },
+          close: function () {
+            this.open = false;
+          },
+          reposition: function () {
+            if (this.open) this.place();
+          },
+          place: function () {
+            var p = this.$refs.pop;
+            var t = this.$refs.trig;
+            if (!p || !t || window.innerWidth < 640) {
+              this.above = false;
+              return;
+            }
+            p.style.setProperty("--org-pop-shift", "0px");
+            this.above = false;
+            var self = this;
+            this.$nextTick(function () {
+              var pr = p.getBoundingClientRect();
+              var tr = t.getBoundingClientRect();
+              var vw = window.innerWidth;
+              var vh = window.innerHeight;
+              var c = Math.max(16 + pr.width / 2, Math.min(vw - 16 - pr.width / 2, tr.left + tr.width / 2));
+              p.style.setProperty("--org-pop-shift", Math.round(c - (pr.left + pr.width / 2)) + "px");
+              if (pr.bottom > vh - 16 && tr.top > pr.height + 24) self.above = true;
+            });
+          }
+        };
+      });
+    });
+  </script>
+  {{ with resources.Get "js/alpine.min.js" }}
+    {{ $alpine := . | resources.Fingerprint $algorithm }}
+    <script
+      defer
+      type="text/javascript"
+      src="{{ $alpine.RelPermalink }}"
+      integrity="{{ $alpine.Data.Integrity }}"
+    ></script>
+  {{ end }}
+{{ end }}

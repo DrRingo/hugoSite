@@ -1,0 +1,38 @@
+{{- .Page.Store.Set "hasAlpine" true -}}
+{{- $id := .Get "id" | default (printf "tb-%d" .Ordinal) -}}
+{{- $title := .Get "title" | default "" -}}
+{{- $badge := .Get "badge" | default "" -}}
+<div class="org-widget org-tabs" id="{{ $id }}"
+     x-data="{
+       id: '{{ $id }}',
+       tabs: [],
+       active: 0,
+       ready: false,
+       init() {
+         try {
+           const d = JSON.parse(this.$refs.data.textContent || '{}');
+           this.id = d.id || this.id;
+           this.tabs = Array.isArray(d.tabs) ? d.tabs : [];
+           this.ready = this.tabs.length > 0;
+         } catch (_) {}
+       }
+     }">
+  {{ .Inner }}
+  {{- if or $title $badge }}
+  <div class="org-widget-header">
+    <span>{{ $title }}</span>
+    {{- if $badge }}<span class="org-widget-badge">{{ $badge }}</span>{{ end -}}
+  </div>
+  {{- end }}
+  <div x-show="ready" x-cloak>
+    <div class="org-tabs-bar" role="tablist">
+      <template x-for="(tab, idx) in tabs" :key="idx">
+        <button type="button" class="org-tab-btn" role="tab"
+                :aria-selected="(active === idx).toString()"
+                @click="active = idx; window.trackInteraction?.('tab_switch', { id: id, tab: tab.label });"
+                x-text="tab.label"></button>
+      </template>
+    </div>
+    <div role="tabpanel" class="org-tab-panel" x-html="tabs[active]?.html || ''"></div>
+  </div>
+</div>

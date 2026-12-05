@@ -1,0 +1,20 @@
+<footer class="mx-footer">
+  <div class="mx-container">
+    <div class="mx-rule-triple" aria-hidden="true"></div>
+    <div class="mx-footer__inner">
+      <p class="mx-footer__brand">
+        <strong>{{ .Site.Title }}</strong>
+        &copy; {{ now.Format "2006" }} {{ .Site.Params.author.name | default .Site.Title }}
+      </p>
+
+      <nav class="mx-footer__nav" aria-label="Footer navigation">
+        {{ range .Site.Menus.main }}
+          <a href="{{ .URL | relLangURL }}">{{ .Name }}</a>
+        {{ end }}
+        {{ with .Site.Home.OutputFormats.Get "RSS" }}
+          <a href="{{ .RelPermalink }}">RSS Feed</a>
+        {{ end }}
+      </nav>
+    </div>
+  </div>
+</footer>

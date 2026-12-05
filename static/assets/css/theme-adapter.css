@@ -1,0 +1,72 @@
+/* ==============================================================================
+   THEME ADAPTER: MAXIMILIAN (Archival Folio & Mathematical Notebook) -> --org-*
+   Kế thừa động toàn bộ biến --mx-* để widget & bb-form khớp 100% ở Light & Dark.
+   ============================================================================== */
+
+:root {
+  --org-surface: var(--mx-card, #fffefb);
+  --org-surface-alt: var(--mx-surface-alt, #f3efe4);
+  --org-text: var(--mx-ink-body, #262420);
+  --org-text-muted: var(--mx-ink-muted, #5c574f);
+  --org-border: var(--mx-ink-mid, rgba(25, 24, 21, 0.24));
+  --org-border-strong: var(--mx-ink, #191815);
+  --org-accent: var(--mx-accent, #0f5c54);
+  --org-accent-hover: var(--mx-accent-hover, #0b4640);
+  --org-accent-soft: var(--mx-accent-soft, rgba(15, 92, 84, 0.08));
+  --org-accent-text: #fffefb;
+
+  --org-tip-bg: rgba(15, 92, 84, 0.07);
+  --org-tip-border: var(--mx-accent, #0f5c54);
+  --org-tip-fg: #0b4640;
+
+  --org-info-bg: var(--mx-surface-alt, #f3efe4);
+  --org-info-border: var(--mx-ink, #191815);
+  --org-info-fg: var(--mx-ink-body, #262420);
+
+  --org-warn-bg: rgba(180, 83, 9, 0.08);
+  --org-warn-border: #b45309;
+  --org-warn-fg: #78350f;
+
+  --org-danger-bg: rgba(166, 58, 43, 0.09);
+  --org-danger-border: var(--mx-seal, #a63a2b);
+  --org-danger-fg: #7f1d1d;
+
+  --org-r-lg: 4px;
+  --org-r-md: 4px;
+  --org-r-sm: 3px;
+  --org-popover-shadow: 0 10px 28px rgba(25, 24, 21, 0.14);
+  --org-lightbox-bg: rgba(20, 19, 17, 0.88);
+}
+
+.dark,
+body.night {
+  --org-surface: var(--mx-card, #1b1916);
+  --org-surface-alt: var(--mx-surface-alt, #24211d);
+  --org-text: var(--mx-ink-body, #dfd8ca);
+  --org-text-muted: var(--mx-ink-muted, #9e9689);
+  --org-border: var(--mx-ink-faint, rgba(238, 232, 220, 0.18));
+  --org-border-strong: var(--mx-ink-mid, rgba(238, 232, 220, 0.36));
+  --org-accent: var(--mx-accent, #5eead4);
+  --org-accent-hover: var(--mx-accent-hover, #99f6e4);
+  --org-accent-soft: rgba(94, 234, 212, 0.14);
+  --org-accent-text: #141311;
+
+  --org-tip-bg: rgba(94, 234, 212, 0.1);
+  --org-tip-border: var(--mx-accent, #5eead4);
+  --org-tip-fg: #ccfbf1;
+
+  --org-info-bg: var(--mx-surface-alt, #24211d);
+  --org-info-border: var(--mx-ink-mid, rgba(238, 232, 220, 0.5));
+  --org-info-fg: var(--mx-ink-body, #dfd8ca);
+
+  --org-warn-bg: rgba(245, 158, 11, 0.12);
+  --org-warn-border: #fbbf24;
+  --org-warn-fg: #fde68a;
+
+  --org-danger-bg: rgba(224, 122, 100, 0.14);
+  --org-danger-border: var(--mx-seal, #e07a64);
+  --org-danger-fg: #fecaca;
+
+  --org-popover-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  --org-lightbox-bg: rgba(12, 11, 10, 0.92);
+}

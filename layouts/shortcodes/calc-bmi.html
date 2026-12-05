@@ -1,0 +1,50 @@
+{{- .Page.Store.Set "hasAlpine" true -}}
+{{- $title := .Get "title" | default "Tính chỉ số khối cơ thể (BMI)" -}}
+{{- $badge := .Get "badge" | default "Công cụ" -}}
+{{- $note := trim .Inner " \n\r\t" -}}
+<div class="org-widget org-calc org-calc-bmi"
+     x-data="{
+       weight: '',
+       height: '',
+       get bmiResult() {
+         const w = parseFloat(this.weight);
+         const h = parseFloat(this.height) / 100;
+         if (!w || !h || w <= 0 || h <= 0) return null;
+         const val = w / (h * h);
+         let cat = 'Bình thường';
+         if (val < 18.5) cat = 'Thiếu cân';
+         else if (val >= 25 && val < 30) cat = 'Tiền béo phì / Thừa cân';
+         else if (val >= 30) cat = 'Béo phì';
+         else if (val >= 23) cat = 'Thừa cân (ngưỡng châu Á)';
+         return { value: val.toFixed(1), category: cat };
+       }
+     }">
+  <div class="org-widget-header">
+    <span>{{ $title }}</span>
+    {{- if $badge }}<span class="org-widget-badge">{{ $badge }}</span>{{ end -}}
+  </div>
+  <div class="org-calc-grid">
+    <div class="org-calc-field">
+      <label>Cân nặng (kg)</label>
+      <input type="number" step="0.1" min="1" class="org-calc-input" placeholder="Ví dụ: 56" x-model="weight">
+    </div>
+    <div class="org-calc-field">
+      <label>Chiều cao (cm)</label>
+      <input type="number" step="0.5" min="30" class="org-calc-input" placeholder="Ví dụ: 162" x-model="height">
+    </div>
+  </div>
+  <div class="org-calc-result" x-show="bmiResult" x-cloak>
+    <div class="org-calc-stat">
+      <span class="org-calc-stat-label">Chỉ số BMI</span>
+      <span class="org-calc-stat-val"><span x-text="bmiResult?.value"></span> kg/m²</span>
+    </div>
+    <div class="org-calc-stat">
+      <span class="org-calc-stat-label">Phân loại tham khảo</span>
+      <span class="org-calc-stat-val" x-text="bmiResult?.category"></span>
+    </div>
+  </div>
+  <noscript><p>Công thức: BMI = Cân nặng (kg) / Chiều cao² (m²).</p></noscript>
+  {{- if $note }}
+  <div class="org-calc-note">{{ $note | $.Page.RenderString }}</div>
+  {{- end }}
+</div>

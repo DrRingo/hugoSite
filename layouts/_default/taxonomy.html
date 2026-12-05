@@ -1,0 +1,30 @@
+{{ define "main" }}
+  {{ $paginator := .Paginate .Pages }}
+  {{ $offset := mul (sub $paginator.PageNumber 1) $paginator.PagerSize }}
+
+  <header class="mx-page-header">
+    <nav class="mx-breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ "/" | relLangURL }}">Trang chủ</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ .Title }}</span>
+    </nav>
+    <div class="mx-page-header__row">
+      <h1 class="mx-page-title">{{ .Title }}</h1>
+      <span class="mx-count-pill">{{ len .Pages }} bài viết</span>
+    </div>
+  </header>
+
+  <div class="mx-rule-triple" aria-hidden="true"></div>
+
+  <section class="mx-section" aria-label="Bài viết thuộc mục">
+    <div class="mx-ledger">
+      {{ range $idx, $page := $paginator.Pages }}
+        {{ partial "post-card.html" (dict "page" $page "num" (add $offset $idx 1) "lead" false) }}
+      {{ end }}
+    </div>
+  </section>
+
+  {{ partial "pagination.html" . }}
+{{ end }}

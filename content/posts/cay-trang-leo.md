@@ -2,7 +2,7 @@
 title: "Chuyện một cái cây và viện triết học mùa hè"
 author: ["Ringo Stark"]
 publishDate: 2018-04-09
-lastmod: 2026-10-03T13:28:14+07:00
+lastmod: 2026-12-05T18:32:26+07:00
 categories: ["think"]
 draft: false
 featured_image: "/assets/images/posts/myhomefront.jpg"

@@ -1,0 +1,5 @@
+{{- $key := .Get "key" | default "" -}}
+{{- $sub := .Get "sub" | default "" -}}
+{{- $slug := .Get "slug" | default (urlize $key) -}}
+{{- $text := .Get "text" | default "" -}}
+<span id="idx-{{ $slug }}" class="org-idx-anchor" data-idx-key="{{ $key }}"{{ with $sub }} data-idx-sub="{{ . }}"{{ end }}>{{ $text }}</span>

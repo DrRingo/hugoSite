@@ -1,0 +1,5 @@
+{{- $target := .Get "target" | default "" -}}
+{{- $label := .Get "label" | default $target -}}
+{{- $title := .Get "title" | default "" -}}
+{{- $kind := .Get "kind" | default "ref" -}}
+<a href="#{{ $target }}" class="org-crossref org-crossref--{{ $kind }}"{{ with $title }} title="{{ . }}"{{ end }}>{{ $label }}</a>

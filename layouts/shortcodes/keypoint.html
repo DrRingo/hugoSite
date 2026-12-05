@@ -1,0 +1,15 @@
+{{- $title := .Get "title" | default "" -}}
+{{- $tone := .Get "tone" | default "info" -}}
+{{- $badge := .Get "badge" | default "" -}}
+{{- $body := trim .Inner " \n\r\t" -}}
+<aside class="org-widget org-keypoint{{ if eq $tone "calm" }} org-keypoint--calm{{ end }}">
+  {{- if or $title $badge }}
+  <div class="org-widget-header">
+    <span>{{ $title }}</span>
+    {{- if $badge }}<span class="org-widget-badge">{{ $badge }}</span>{{ end -}}
+  </div>
+  {{- end }}
+  <div class="org-widget-body">
+    {{ $body | $.Page.RenderString }}
+  </div>
+</aside>

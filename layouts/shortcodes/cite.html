@@ -1,0 +1,6 @@
+{{- .Page.Store.Set "hasAlpine" true -}}
+{{- $key := .Get "key" | default "" -}}
+{{- $label := .Get "label" | default $key -}}
+{{- $full := .Get "full" | default "" -}}
+{{- $url := .Get "url" | default "" -}}
+<span class="org-cite-wrap" x-data="orgPopover" x-on:click.outside="close()" x-on:resize.window="reposition()"><a href="#bib-{{ $key }}" class="org-cite-link" x-ref="trig" title="{{ $full }}" x-on:click.prevent="toggle()" x-on:keydown.escape.window="close()" x-bind:aria-expanded="open.toString()">{{ $label }}</a><span class="org-cite-popover" x-ref="pop" x-bind:class="{ 'is-above': above }" x-show="open" x-cloak><span class="org-popover-head"><strong>Tài liệu trích dẫn</strong><button type="button" class="org-popover-close" aria-label="Đóng" x-on:click.stop="close()">×</button></span>{{ if $full }}<span>{{ $full }}</span>{{ end }}<span class="org-popover-actions"><a href="#bib-{{ $key }}" x-on:click="close()">↓ Danh mục cuối bài</a>{{ if $url }}<a href="{{ $url }}" target="_blank" rel="noopener noreferrer">↗ Nguồn gốc</a>{{ end }}</span></span></span>

@@ -3,7 +3,7 @@ title: "Các phương trình của Maxwell"
 author: ["Ringo Stark"]
 publishDate: 2020-01-01
 expiryDate: 2024-01-01
-lastmod: 2026-10-03T13:28:14+07:00
+lastmod: 2026-12-05T18:32:27+07:00
 tags: ["mathnotes"]
 categories: ["math"]
 draft: false

@@ -1,0 +1,119 @@
+{{ $page := .page }}
+{{ $num := .num | default 1 }}
+{{ $lead := .lead | default false }}
+{{ $rawImg := $page.Params.featured_image | default $page.Params.featureimage }}
+{{ $coverURL := "" }}
+
+{{ if and $rawImg (not (strings.HasSuffix $rawImg "/")) (strings.HasPrefix $rawImg "/") }}
+  {{ $clean := strings.TrimPrefix "/" $rawImg }}
+  {{ $res := $page.Resources.GetMatch $rawImg }}
+  {{ if not $res }}{{ $res = resources.Get $clean }}{{ end }}
+  {{ if not $res }}{{ $res = resources.Get (strings.TrimPrefix "assets/" $clean) }}{{ end }}
+  {{ if $res }}
+    {{ if ne $res.MediaType.SubType "svg" }}
+      {{ $size := cond $lead "840x525 q85 Center" "420x280 q85 Center" }}
+      {{ $coverURL = ($res.Fill $size).RelPermalink }}
+    {{ else }}
+      {{ $coverURL = $res.RelPermalink }}
+    {{ end }}
+  {{ else if fileExists (printf "static/%s" $clean) }}
+    {{ $coverURL = $rawImg }}
+  {{ end }}
+{{ end }}
+
+{{ if $lead }}
+  <article class="mx-lead-entry{{ if not $coverURL }} mx-lead-entry--no-img{{ end }}">
+    <div>
+      <div class="mx-lead-entry__meta">
+        <span class="mx-entry-num">{{ printf "%02d" $num }} · Mới nhất</span>
+        {{ with $page.GetTerms "categories" }}
+          {{ with index . 0 }}
+            <span class="mx-cat-tag">{{ .LinkTitle }}</span>
+          {{ end }}
+        {{ end }}
+        {{ if not $page.PublishDate.IsZero }}
+          <time datetime="{{ $page.PublishDate.Format "2006-01-02" }}">{{ $page.PublishDate.Format "2006-01-02" }}</time>
+        {{ end }}
+        {{ if and ($page.Site.Params.enableReadingTime | default true) (gt $page.ReadingTime 0) }}
+          <span>· {{ $page.ReadingTime }} phút</span>
+        {{ end }}
+      </div>
+
+      <h3 class="mx-lead-entry__title">
+        <a href="{{ $page.RelPermalink }}" class="mx-stretched-link">{{ $page.Title }}</a>
+      </h3>
+
+      {{ $excerpt := "" }}
+      {{ if $page.Description }}
+        {{ $excerpt = $page.Description | plainify }}
+      {{ else if $page.Summary }}
+        {{ $excerpt = $page.Summary | plainify }}
+      {{ end }}
+      {{ with $excerpt }}
+        <p class="mx-lead-entry__excerpt">{{ . }}</p>
+      {{ end }}
+
+      <span class="mx-read-cue">Đọc tiểu luận &rarr;</span>
+    </div>
+
+    {{ with $coverURL }}
+      <div class="mx-lead-entry__media">
+        <img
+          src="{{ . }}"
+          alt="{{ $page.Title | plainify }}"
+          loading="eager"
+          decoding="async"
+          class="mx-lead-entry__img">
+      </div>
+    {{ end }}
+  </article>
+{{ else }}
+  <div class="mx-ledger__item">
+    <article class="mx-ledger__row">
+      <div class="mx-ledger__aside">
+        <div class="mx-ledger__meta">
+          <span class="mx-entry-num">{{ printf "%02d" $num }}</span>
+          {{ if not $page.PublishDate.IsZero }}
+            <time datetime="{{ $page.PublishDate.Format "2006-01-02" }}">{{ $page.PublishDate.Format "2006-01-02" }}</time>
+          {{ end }}
+        </div>
+        <div class="mx-ledger__meta">
+          {{ with $page.GetTerms "categories" }}
+            {{ with index . 0 }}
+              <span class="mx-cat-tag">{{ .LinkTitle }}</span>
+            {{ end }}
+          {{ end }}
+          {{ if and ($page.Site.Params.enableReadingTime | default true) (gt $page.ReadingTime 0) }}
+            <span>{{ $page.ReadingTime }} phút</span>
+          {{ end }}
+        </div>
+      </div>
+
+      <div class="mx-ledger__main">
+        <h3 class="mx-ledger__title">
+          <a href="{{ $page.RelPermalink }}" class="mx-stretched-link">{{ $page.Title }}</a>
+        </h3>
+        {{ $excerpt := "" }}
+        {{ if $page.Description }}
+          {{ $excerpt = $page.Description | plainify }}
+        {{ else if $page.Summary }}
+          {{ $excerpt = $page.Summary | plainify }}
+        {{ end }}
+        {{ with $excerpt }}
+          <p class="mx-ledger__excerpt">{{ . }}</p>
+        {{ end }}
+        <span class="mx-read-cue">Đọc ghi chú &rarr;</span>
+      </div>
+
+      {{ with $coverURL }}
+        <div class="mx-ledger__thumb">
+          <img
+            src="{{ . }}"
+            alt="{{ $page.Title | plainify }}"
+            loading="lazy"
+            decoding="async">
+        </div>
+      {{ end }}
+    </article>
+  </div>
+{{ end }}

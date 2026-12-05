@@ -1,0 +1,49 @@
+{{ define "main" }}
+  {{ $paginator := .Paginate .Pages 50 }}
+
+  <header class="mx-page-header">
+    <nav class="mx-breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ "/" | relLangURL }}">Trang chủ</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ .Title }}</span>
+    </nav>
+    <div class="mx-page-header__row">
+      <h1 class="mx-page-title">{{ .Title }}</h1>
+      <span class="mx-count-pill">{{ len .Pages }} bài viết</span>
+    </div>
+    {{ with .Description }}
+      <p class="mx-page-lead">{{ . }}</p>
+    {{ end }}
+  </header>
+
+  <div class="mx-rule-triple" aria-hidden="true"></div>
+
+  {{ range $paginator.Pages.GroupByDate "2006" }}
+    <section class="mx-archive-group" aria-labelledby="year-{{ .Key }}">
+      <div class="mx-archive-year-wrap">
+        <h2 id="year-{{ .Key }}" class="mx-archive-year">{{ .Key }}</h2>
+        <span class="mx-count-pill">{{ len .Pages }} bài</span>
+      </div>
+      <div class="mx-rule-theorem" aria-hidden="true"></div>
+      <div class="mx-archive-list">
+        {{ range .Pages }}
+          <article class="mx-archive-row">
+            <h3 class="mx-archive-row__title">
+              <a href="{{ .RelPermalink }}" class="mx-stretched-link">{{ .Title }}</a>
+            </h3>
+            <div class="mx-archive-row__meta">
+              {{ with .GetTerms "categories" }}
+                {{ with index . 0 }}
+                  <span class="mx-cat-tag">{{ .LinkTitle }}</span>
+                {{ end }}
+              {{ end }}
+              {{ partial "post-item-meta.html" . }}
+            </div>
+          </article>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+
+  {{ partial "pagination.html" . }}
+{{ end }}

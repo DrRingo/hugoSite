@@ -1,0 +1,9 @@
+{{- $title := .Get "title" | default "Tài liệu tham khảo" -}}
+<section class="org-endmatter org-bib-list" id="bibliography">
+  <div class="org-endmatter-header">
+    <span class="org-endmatter-title">{{ $title }}</span>
+  </div>
+  <div class="org-endmatter-body">
+    {{ .Inner }}
+  </div>
+</section>

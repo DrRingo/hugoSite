@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Locale | default "vi" }}">
+  {{- partial "head.html" . -}}
+  <body>
+    <a href="#main-content" class="mx-sr-only">Chuyển tới nội dung chính</a>
+
+    {{- partial "header.html" . -}}
+
+    <main id="main-content" class="mx-main">
+      <div class="mx-container">
+        {{- block "main" . }}{{- end }}
+      </div>
+    </main>
+
+    {{- partial "footer.html" . -}}
+
+    <script>
+      (function () {
+        var toggle = document.getElementById("mxThemeToggle");
+        if (toggle) {
+          toggle.addEventListener("click", function () {
+            var isDark = document.documentElement.classList.toggle("dark");
+            document.body.classList.toggle("night", isDark);
+            document.cookie = "night=" + (isDark ? "1" : "0") + ";path=/;max-age=31536000;SameSite=Lax";
+          });
+        }
+        if (document.documentElement.classList.contains("dark")) {
+          document.body.classList.add("night");
+        }
+
+        var menuBtn = document.getElementById("mxMenuToggle");
+        var drawer = document.getElementById("mxMobileDrawer");
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener("click", function () {
+            var open = drawer.hasAttribute("hidden");
+            if (open) {
+              drawer.removeAttribute("hidden");
+              menuBtn.setAttribute("aria-expanded", "true");
+            } else {
+              drawer.setAttribute("hidden", "");
+              menuBtn.setAttribute("aria-expanded", "false");
+            }
+          });
+        }
+
+        document.querySelectorAll(".mx-prose table").forEach(function (tbl) {
+          if (tbl.parentElement && tbl.parentElement.classList.contains("mx-table-wrap")) return;
+          var wrap = document.createElement("div");
+          wrap.className = "mx-table-wrap";
+          tbl.parentNode.insertBefore(wrap, tbl);
+          wrap.appendChild(tbl);
+        });
+      })();
+    </script>
+
+    {{- partial "extend-footer.html" . -}}
+  </body>
+</html>

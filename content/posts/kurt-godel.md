@@ -2,7 +2,7 @@
 title: "Kurt Gödel và định lí bất toàn"
 author: ["Ringo Stark"]
 publishDate: 2019-05-20T09:22:00+07:00
-lastmod: 2026-10-03T13:28:14+07:00
+lastmod: 2026-12-05T18:32:27+07:00
 tags: ["mathnotes"]
 categories: ["math"]
 draft: false

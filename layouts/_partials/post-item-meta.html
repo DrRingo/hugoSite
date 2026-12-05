@@ -1,0 +1,6 @@
+{{ if not .PublishDate.IsZero }}
+  <time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "2006-01-02" }}</time>
+{{ end }}
+{{ if and (.Site.Params.enableReadingTime | default true) (gt .ReadingTime 0) }}
+  <span>· {{ .ReadingTime }} phút đọc</span>
+{{ end }}

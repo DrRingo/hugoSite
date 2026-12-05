@@ -1,0 +1,56 @@
+{{- .Page.Store.Set "hasAlpine" true -}}
+{{- $id := .Get "id" | default (printf "rc-%d" .Ordinal) -}}
+{{- $title := .Get "title" | default "Ghi nhớ chủ động" -}}
+{{- $badge := .Get "badge" | default "Tự kiểm tra" -}}
+{{- $q := .Get "q" | default "" -}}
+<div class="org-widget org-recall" id="{{ $id }}" data-title="{{ $title | htmlEscape }}"
+     x-data="{
+       mastered: false,
+       revealedAt: 0,
+       init() {
+         try { this.mastered = localStorage.getItem('org-rc-{{ $id }}') === '1'; } catch (_) {}
+       },
+       onToggle(ev) {
+         if (ev && ev.target && ev.target.open && !this.revealedAt) {
+           this.revealedAt = Date.now();
+           window.trackInteraction?.('recall', '{{ $id }}', 'reveal', {
+             id: '{{ $id }}',
+             title: (this.$el && this.$el.dataset.title) || '',
+             at: new Date(this.revealedAt).toISOString()
+           });
+         }
+       },
+       toggleMastered() {
+         const now = Date.now();
+         this.mastered = !this.mastered;
+         try { localStorage.setItem('org-rc-{{ $id }}', this.mastered ? '1' : '0'); } catch (_) {}
+         window.trackInteraction?.('recall', '{{ $id }}', 'mastered', {
+           id: '{{ $id }}',
+           title: (this.$el && this.$el.dataset.title) || '',
+           mastered: this.mastered,
+           duration_ms: this.revealedAt ? Math.max(1, now - this.revealedAt) : 0,
+           at: new Date(now).toISOString()
+         });
+       }
+     }">
+  <div class="org-widget-header">
+    <span>{{ $title }}</span>
+    {{- if $badge }}<span class="org-widget-badge">{{ $badge }}</span>{{ end -}}
+  </div>
+  <div class="org-recall-body" @toggle.capture="onToggle($event)">
+  {{- if $q }}
+  <details class="org-recall-details">
+    <summary>{{ $q }}</summary>
+    <div class="org-recall-answer">{{ .Inner | $.Page.RenderString }}</div>
+  </details>
+  {{- else }}
+  {{ .Inner }}
+  {{- end }}
+  </div>
+  <div class="org-recall-footer" x-cloak>
+    <button type="button" class="org-btn org-btn-secondary"
+            :class="{ 'is-mastered': mastered }"
+            @click="toggleMastered()"
+            x-text="mastered ? '✓ Đã ghi nhớ' : 'Đánh dấu đã ghi nhớ'"></button>
+  </div>
+</div>

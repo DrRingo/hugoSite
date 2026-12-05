@@ -1,0 +1,32 @@
+{{- .Page.Store.Set "hasAlpine" true -}}
+{{- $title := .Get "title" | default "Chỉ mục tra cứu" -}}
+<section class="org-endmatter org-idx-list"
+         x-data="{
+           items: [],
+           ready: false,
+           init() {
+             try {
+               const d = JSON.parse(this.$refs.data.textContent || '{}');
+               this.items = Array.isArray(d.items) ? d.items : [];
+               this.ready = this.items.length > 0;
+             } catch (_) {}
+           }
+         }">
+  {{ .Inner }}
+  <div class="org-endmatter-header">
+    <span class="org-endmatter-title">{{ $title }}</span>
+    <span class="org-endmatter-count" x-show="ready" x-cloak x-text="items.length + ' từ khóa'"></span>
+  </div>
+  <div x-show="ready" x-cloak>
+    <ul class="org-idx-pills">
+      <template x-for="it in items" :key="it.slug">
+        <li>
+          <a :href="'#idx-' + it.slug" class="org-idx-pill">
+            <span x-text="it.key"></span>
+            <template x-if="it.sub"><span x-text="' — ' + it.sub"></span></template>
+          </a>
+        </li>
+      </template>
+    </ul>
+  </div>
+</section>

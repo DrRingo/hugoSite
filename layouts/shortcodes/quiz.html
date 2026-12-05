@@ -1,0 +1,117 @@
+{{- .Page.Store.Set "hasAlpine" true -}}
+{{- $id := .Get "id" | default (printf "qz-%d" .Ordinal) -}}
+{{- $badge := .Get "badge" | default "Tự lượng giá" -}}
+<div class="org-widget org-quiz" id="{{ $id }}"
+     x-data="{
+       id: '{{ $id }}',
+       question: '',
+       multi: false,
+       options: [],
+       explanationHtml: '',
+       selected: [],
+       submitted: false,
+       ready: false,
+       startedAt: 0,
+       firstPickAt: 0,
+       attempts: 0,
+       init() {
+         try {
+           const d = JSON.parse(this.$refs.data.textContent || '{}');
+           this.id = d.id || this.id;
+           this.question = d.question || '';
+           this.multi = !!d.multi;
+           this.options = Array.isArray(d.options) ? d.options : [];
+           this.explanationHtml = d.explanationHtml || '';
+           this.ready = true;
+           if (typeof IntersectionObserver === 'function' && this.$el) {
+             const obs = new IntersectionObserver((entries) => {
+               if (entries.some(e => e.isIntersecting) && !this.startedAt) {
+                 this.startedAt = Date.now();
+                 obs.disconnect();
+               }
+             }, { threshold: 0.25 });
+             obs.observe(this.$el);
+           }
+         } catch (_) {}
+       },
+       pick(idx) {
+         if (this.submitted) return;
+         const now = Date.now();
+         if (!this.startedAt) this.startedAt = now;
+         if (!this.firstPickAt) this.firstPickAt = now;
+         if (this.multi) {
+           this.selected = this.selected.includes(idx)
+             ? this.selected.filter(i => i !== idx)
+             : [...this.selected, idx];
+         } else {
+           this.selected = [idx];
+         }
+       },
+       get allCorrect() {
+         return this.options.length > 0 && this.options.every((opt, i) => !!opt.correct === this.selected.includes(i));
+       },
+       submit() {
+         if (!this.selected.length) return;
+         const now = Date.now();
+         this.attempts += 1;
+         this.submitted = true;
+         const refStart = this.firstPickAt || this.startedAt || now;
+         const durationMs = Math.max(1, now - refStart);
+         const selectedLabels = this.selected.map(i => (this.options[i] && (this.options[i].text || this.options[i].label)) || '');
+         const correctIndices = this.options.reduce((acc, o, i) => (o && o.correct ? acc.concat(i) : acc), []);
+         window.trackInteraction?.('quiz', this.id, 'submit', {
+           id: this.id,
+           question: this.question,
+           multi: this.multi,
+           options: this.options.map((o, i) => ({
+             index: i,
+             text: (o && (o.text || o.label)) || '',
+             correct: !!(o && o.correct)
+           })),
+           selected_indices: this.selected.slice(),
+           selected_labels: selectedLabels,
+           correct_indices: correctIndices,
+           correct: this.allCorrect,
+           attempt_number: this.attempts,
+           started_at: new Date(this.startedAt || now).toISOString(),
+           first_pick_at: this.firstPickAt ? new Date(this.firstPickAt).toISOString() : null,
+           submitted_at: new Date(now).toISOString(),
+           duration_ms: durationMs
+         });
+       },
+       resetQuiz() {
+         this.selected = [];
+         this.submitted = false;
+         this.firstPickAt = 0;
+         this.startedAt = Date.now();
+       }
+     }">
+  {{ .Inner }}
+  <div class="org-widget-header">
+    <span x-text="question || 'Câu hỏi lượng giá'">Câu hỏi lượng giá</span>
+    {{- if $badge }}<span class="org-widget-badge">{{ $badge }}</span>{{ end -}}
+  </div>
+  <div x-show="ready" x-cloak>
+    <div class="org-quiz-options">
+      <template x-for="(opt, idx) in options" :key="idx">
+        <button type="button" class="org-quiz-option"
+                :class="{
+                  'is-selected': !submitted && selected.includes(idx),
+                  'is-correct': submitted && opt.correct,
+                  'is-wrong': submitted && selected.includes(idx) && !opt.correct
+                }"
+                @click="pick(idx)">
+          <span x-text="opt.text"></span>
+          <span class="org-quiz-status-mark"
+                x-show="submitted && (opt.correct || selected.includes(idx))"
+                x-text="opt.correct ? '✓' : '×'"></span>
+        </button>
+      </template>
+    </div>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+      <button type="button" class="org-btn" x-show="!submitted" :disabled="!selected.length" @click="submit()">Kiểm tra đáp án</button>
+      <button type="button" class="org-btn org-btn-secondary" x-show="submitted" @click="resetQuiz()">Làm lại</button>
+    </div>
+    <div class="org-quiz-explanation" x-show="submitted && explanationHtml" x-html="explanationHtml"></div>
+  </div>
+</div>

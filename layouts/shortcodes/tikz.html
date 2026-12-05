@@ -1,0 +1,24 @@
+{{- $src := .Get "src" | default "" -}}
+{{- $mode := .Get "mode" | default "figure" -}}
+{{- $id := .Get "id" | default "" -}}
+{{- $caption := .Get "caption" | default "" -}}
+{{- $ord := .Get "ord" | default "" -}}
+{{- $baseline := .Get "baseline" | default "-0.3ex" -}}
+{{- if eq $mode "inline" -}}
+<img src="{{ $src }}" alt="TikZ" class="org-tikz-inline" style="vertical-align:{{ $baseline }};" loading="lazy">
+{{- else -}}
+{{- .Page.Store.Set "hasAlpine" true -}}
+<figure{{ with $id }} id="{{ . }}"{{ end }} class="org-widget org-tikz-figure" x-data="{ zoom: false }">
+  <div class="org-tikz-svg-wrap" role="button" tabindex="0" @click="zoom = true" @keydown.enter="zoom = true" title="Nhấn để phóng to sơ đồ">
+    <img src="{{ $src }}" alt="{{ $caption | default "Sơ đồ TikZ" }}" class="org-tikz-svg" loading="lazy">
+  </div>
+  {{- if or $caption $ord }}
+  <figcaption>
+    <strong>Hình{{ with $ord }} {{ . }}{{ end }}:</strong> {{ $caption }}
+  </figcaption>
+  {{- end }}
+  <div class="org-lightbox" x-show="zoom" x-cloak @click="zoom = false" @keydown.escape.window="zoom = false">
+    <img src="{{ $src }}" alt="{{ $caption | default "Sơ đồ TikZ" }}">
+  </div>
+</figure>
+{{- end -}}

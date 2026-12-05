@@ -2,7 +2,7 @@
 title: "Chuyện tình của ông Nobi"
 author: ["Ringo Stark"]
 publishDate: 2017-05-06
-lastmod: 2026-10-03T13:28:13+07:00
+lastmod: 2026-12-05T18:32:26+07:00
 categories: ["think"]
 draft: false
 featured_image: "/assets/images/posts/ong-bo-chuan-muc.jpg"
@@ -10,7 +10,7 @@ featured_image: "/assets/images/posts/ong-bo-chuan-muc.jpg"
 
 <a id="figure--fig:nobi"></a>
 
-![](/assets/images/posts/ong-bo-chuan-muc.jpg)
+{{< figure src="/assets/images/posts/ong-bo-chuan-muc.jpg" caption="<span class=\"figure-number\">Figure 1: </span>Ong Nobi" >}}
 
 Ông Nobi là bố của Nobita, nhà nghèo, bố mẹ không có gì để lại cho con.
 Ông vẽ rất đẹp, có nhà giàu khi ấy muốn tài trợ ông ra nước ngoài học

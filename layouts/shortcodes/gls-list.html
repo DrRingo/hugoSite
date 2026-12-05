@@ -1,0 +1,41 @@
+{{- .Page.Store.Set "hasAlpine" true -}}
+{{- $title := .Get "title" | default "Bảng thuật ngữ" -}}
+<section class="org-endmatter org-gls-list"
+         x-data="{
+           query: '',
+           items: [],
+           ready: false,
+           init() {
+             try {
+               const d = JSON.parse(this.$refs.data.textContent || '{}');
+               this.items = Array.isArray(d.items) ? d.items : [];
+               this.ready = true;
+             } catch (_) {}
+           },
+           get filtered() {
+             const q = this.query.trim().toLowerCase();
+             if (!q) return this.items;
+             return this.items.filter(it =>
+               (it.term || '').toLowerCase().includes(q) ||
+               (it.desc || '').toLowerCase().includes(q));
+           }
+         }">
+  {{ .Inner }}
+  <div class="org-endmatter-header">
+    <span class="org-endmatter-title">{{ $title }}</span>
+    <span class="org-endmatter-count" x-show="ready" x-cloak x-text="filtered.length + ' thuật ngữ'"></span>
+  </div>
+  <div x-show="ready" x-cloak>
+    <template x-if="items.length > 4">
+      <input type="search" class="org-gls-filter" placeholder="Lọc nhanh thuật ngữ..." x-model="query">
+    </template>
+    <dl class="org-gls-dl">
+      <template x-for="it in filtered" :key="it.id">
+        <div class="org-gls-row">
+          <dt :id="'gls-' + it.id" x-text="it.term"></dt>
+          <dd x-text="it.desc"></dd>
+        </div>
+      </template>
+    </dl>
+  </div>
+</section>

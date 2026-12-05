@@ -1,0 +1,9 @@
+{{- $id := .Get "id" | default "" -}}
+{{- $short := .Get "short" | default $id -}}
+{{- $long := .Get "long" | default "" -}}
+{{- if and $long (ne $long $short) -}}
+  {{- .Page.Store.Set "hasAlpine" true -}}
+  <span class="org-abbr-wrap" x-data="{ showLong: false }"><abbr class="org-abbr" title="{{ $long }}" x-on:click="showLong = !showLong">{{ $short }}</abbr><span class="org-abbr-expanded" x-show="showLong" x-cloak> ({{ $long }})</span></span>
+{{- else -}}
+  <abbr class="org-abbr"{{ with $long }} title="{{ . }}"{{ end }}>{{ $short }}</abbr>
+{{- end -}}

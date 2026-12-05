@@ -1,0 +1,400 @@
+{{- .Page.Store.Set "hasAlpine" true -}}
+{{- .Page.Store.Set "hasBbForm" true -}}
+{{- $id := .Get "id" | default (printf "fm-%d" .Ordinal) -}}
+{{- $title := .Get "title" | default "Biểu mẫu tương tác" -}}
+{{- $badge := .Get "badge" | default "Biểu mẫu" -}}
+{{- $run := .Get "run" | default "local" -}}
+{{- $defaultView := cond (eq $run "server") "step" "all" -}}
+{{- $view := .Get "view" | default $defaultView -}}
+{{- $save := .Get "save" | default "off" -}}
+{{- $tools := .Get "tools" | default "none" -}}
+{{- $schema := .Get "schema" | default "" -}}
+{{- $apiEndpoint := site.Params.formApiEndpoint | default "" -}}
+{{- $pbEndpoint := site.Params.telemetryEndpoint | default "" -}}
+{{- $siteSlug := site.Params.siteSlug | default (site.BaseURL | urlize) -}}
+{{- $cfg := dict
+    "id" $id
+    "schemaId" $schema
+    "title" $title
+    "run" $run
+    "view" $view
+    "save" $save
+    "tools" $tools
+    "apiEndpoint" $apiEndpoint
+    "pbEndpoint" $pbEndpoint
+    "site" $siteSlug
+    "pageSlug" .Page.RelPermalink -}}
+<div class="org-widget org-bbform"
+     id="{{ $id }}"
+     data-bbform-config="{{ $cfg | jsonify }}"
+     x-data="bbForm(JSON.parse($el.dataset.bbformConfig || '{}'))"
+     x-cloak>
+  {{ .Inner }}
+
+  <div class="org-widget-header">
+    <span x-text="title">{{ $title }}</span>
+    {{- if $badge }}
+    <span class="org-widget-badge">{{ $badge }}</span>
+    {{- end }}
+  </div>
+
+  <!-- Progress Bar (step mode or multi-step server) -->
+  <template x-if="ready && (view === 'step' || run === 'server') && status !== 'error'">
+    <div class="org-bbform-stepbar">
+      <div class="org-bbform-stepmeta">
+        <span x-show="status === 'ask'" x-text="'Bước ' + (progress.step || 1)"></span>
+        <span x-show="status === 'done'">Hoàn tất</span>
+        <span x-show="status === 'pending'">Đang xử lý...</span>
+        <span x-text="(progress.percent || 0) + '%'"></span>
+      </div>
+      <div class="org-progress-bar">
+        <div class="org-progress-fill" :style="'width:' + (progress.percent || 0) + '%'"></div>
+      </div>
+    </div>
+  </template>
+
+  <!-- Loading Indicator -->
+  <div class="org-bbform-loading" x-show="loading || (!ready && status !== 'error')">
+    <div class="org-bbform-spinner" aria-hidden="true"></div>
+    <span>Đang chuẩn bị biểu mẫu...</span>
+  </div>
+
+  <!-- Breadcrumb History + Public Facts -->
+  <template x-if="historyList.length > 0 && status !== 'error'">
+    <div class="org-bbform-history">
+      <template x-for="h in historyList" :key="h.id + '-' + h.step">
+        <button type="button"
+                class="org-bbform-crumb"
+                :title="'Quay lại bước ' + h.step"
+                @click="rewindTo(h.step)">
+          <span class="org-bbform-crumb-step" x-text="h.step + '.'"></span>
+          <span class="org-bbform-crumb-label" x-text="h.label + ':'"></span>
+          <strong x-text="h.value"></strong>
+        </button>
+      </template>
+    </div>
+  </template>
+
+  <!-- VIEW = STEP (Both Local & Server) -->
+  <template x-if="ready && view === 'step' && status === 'ask' && currentQuestion">
+    <form class="org-bbform-stepform" @submit.prevent="run === 'server' ? submitServerStep() : submitLocalStep()">
+      <div class="org-bbform-field">
+        <div class="org-bbform-label-row">
+          <label class="org-bbform-label" :for="$id('step-input')">
+            <span x-text="currentQuestion.label"></span>
+            <span class="org-bbform-req" x-show="currentQuestion.required">*</span>
+          </label>
+          <span class="org-bbform-guarded" x-show="currentQuestion.guarded">Quan trọng</span>
+        </div>
+        <p class="org-bbform-hint" x-show="currentQuestion.hint" x-text="currentQuestion.hint"></p>
+
+        <!-- Radio / Select (options present) -->
+        <template x-if="currentQuestion.options && currentQuestion.options.length > 0 && currentQuestion.type !== 'multiselect'">
+          <div class="org-bbform-options">
+            <template x-for="opt in currentQuestion.options" :key="opt.token">
+              <label class="org-bbform-option" :class="{ 'is-checked': stepInput === opt.token }">
+                <input type="radio"
+                       :name="id + '-step-' + currentQuestion.id"
+                       :value="opt.token"
+                       x-model="stepInput">
+                <span class="org-bbform-option-text">
+                  <span x-text="opt.label"></span>
+                  <small class="org-bbform-option-note" x-show="opt.note" x-text="opt.note"></small>
+                </span>
+              </label>
+            </template>
+          </div>
+        </template>
+
+        <!-- Boolean without explicit options -->
+        <template x-if="(currentQuestion.type === 'boolean' || currentQuestion.type === 'confirm') && (!currentQuestion.options || currentQuestion.options.length === 0)">
+          <div class="org-bbform-options">
+            <label class="org-bbform-option" :class="{ 'is-checked': stepInput === 'true' }">
+              <input type="radio" :name="id + '-step-' + currentQuestion.id" value="true" x-model="stepInput">
+              <span>Có</span>
+            </label>
+            <label class="org-bbform-option" :class="{ 'is-checked': stepInput === 'false' }">
+              <input type="radio" :name="id + '-step-' + currentQuestion.id" value="false" x-model="stepInput">
+              <span>Không</span>
+            </label>
+          </div>
+        </template>
+
+        <!-- Multiselect -->
+        <template x-if="currentQuestion.type === 'multiselect'">
+          <div class="org-bbform-options">
+            <template x-for="opt in currentQuestion.options" :key="opt.token">
+              <label class="org-bbform-option" :class="{ 'is-checked': Array.isArray(stepInput) && stepInput.includes(opt.token) }">
+                <input type="checkbox"
+                       :value="opt.token"
+                       x-model="stepInput">
+                <span x-text="opt.label"></span>
+              </label>
+            </template>
+          </div>
+        </template>
+
+        <!-- Textarea -->
+        <template x-if="currentQuestion.type === 'textarea' || currentQuestion.type === 'long_text'">
+          <textarea class="org-bbform-input"
+                    rows="3"
+                    :id="$id('step-input')"
+                    :placeholder="currentQuestion.placeholder || ''"
+                    x-model="stepInput"></textarea>
+        </template>
+
+        <!-- Range / Slider / VAS / Rating -->
+        <template x-if="currentQuestion.type === 'slider' || currentQuestion.type === 'vas' || currentQuestion.type === 'rating'">
+          <div class="org-bbform-range-wrap">
+            <input type="range"
+                   class="org-bbform-range"
+                   :id="$id('step-input')"
+                   :min="currentQuestion.min !== null ? currentQuestion.min : 0"
+                   :max="currentQuestion.max !== null ? currentQuestion.max : 10"
+                   :step="currentQuestion.step !== null ? currentQuestion.step : 1"
+                   x-model="stepInput">
+            <span class="org-bbform-range-val" x-text="stepInput !== '' && stepInput !== null ? stepInput : (currentQuestion.min !== null ? currentQuestion.min : 0)"></span>
+          </div>
+        </template>
+
+        <!-- Number / Integer / Float -->
+        <template x-if="currentQuestion.type === 'number' || currentQuestion.type === 'integer' || currentQuestion.type === 'float'">
+          <input type="number"
+                 step="any"
+                 class="org-bbform-input"
+                 :id="$id('step-input')"
+                 :min="currentQuestion.min"
+                 :max="currentQuestion.max"
+                 :placeholder="currentQuestion.placeholder || ''"
+                 x-model="stepInput">
+        </template>
+
+        <!-- Date / Datetime -->
+        <template x-if="currentQuestion.type === 'date' || currentQuestion.type === 'datetime'">
+          <input :type="currentQuestion.type === 'datetime' ? 'datetime-local' : 'date'"
+                 class="org-bbform-input"
+                 :id="$id('step-input')"
+                 x-model="stepInput">
+        </template>
+
+        <!-- Text / Fallback -->
+        <template x-if="!(['multiselect','textarea','long_text','slider','vas','rating','number','integer','float','date','datetime','boolean','confirm'].includes(currentQuestion.type)) && (!currentQuestion.options || currentQuestion.options.length === 0)">
+          <input :type="currentQuestion.type === 'email' ? 'email' : 'text'"
+                 class="org-bbform-input"
+                 :id="$id('step-input')"
+                 :placeholder="currentQuestion.placeholder || ''"
+                 x-model="stepInput">
+        </template>
+
+        <p class="org-bbform-field-error"
+           x-show="fieldErrors[currentQuestion.id]"
+           x-text="fieldErrors[currentQuestion.id]"></p>
+      </div>
+
+      <div class="org-bbform-nav">
+        <button type="button"
+                class="org-btn org-btn-secondary"
+                x-show="canBack"
+                :disabled="loading"
+                @click="goBack()">← Quay lại</button>
+        <button type="submit"
+                class="org-btn"
+                :disabled="loading">Tiếp tục →</button>
+      </div>
+    </form>
+  </template>
+
+  <!-- VIEW = ALL (Both Local & Server) -->
+  <template x-if="ready && view === 'all' && status === 'ask'">
+    <form class="org-bbform-allform" @submit.prevent="run === 'server' ? submitServerAll() : submitLocalAll()">
+      <div class="org-bbform-fields">
+        <template x-for="q in visibleQuestions" :key="q.id">
+          <div class="org-bbform-field">
+            <div class="org-bbform-label-row">
+              <label class="org-bbform-label">
+                <span x-text="q.label"></span>
+                <span class="org-bbform-req" x-show="q.required">*</span>
+              </label>
+              <span class="org-bbform-guarded" x-show="q.guarded">Quan trọng</span>
+            </div>
+            <p class="org-bbform-hint" x-show="q.hint" x-text="q.hint"></p>
+
+            <!-- Radio / Select -->
+            <template x-if="q.options && q.options.length > 0 && q.type !== 'multiselect'">
+              <div class="org-bbform-options">
+                <template x-for="opt in q.options" :key="opt.token">
+                  <label class="org-bbform-option"
+                         :class="{ 'is-checked': (run === 'server' ? batchInputs[q.id] : localDraft[q.id]) === opt.token }">
+                    <template x-if="run === 'local'">
+                      <input type="radio"
+                             :name="id + '-all-' + q.id"
+                             :value="opt.token"
+                             x-model="localDraft[q.id]"
+                             @change="onLocalFieldInput(q.id)">
+                    </template>
+                    <template x-if="run === 'server'">
+                      <input type="radio"
+                             :name="id + '-all-' + q.id"
+                             :value="opt.token"
+                             x-model="batchInputs[q.id]"
+                             @change="onServerBatchChange()">
+                    </template>
+                    <span x-text="opt.label"></span>
+                  </label>
+                </template>
+              </div>
+            </template>
+
+            <!-- Boolean without options -->
+            <template x-if="(q.type === 'boolean' || q.type === 'confirm') && (!q.options || q.options.length === 0)">
+              <div class="org-bbform-options">
+                <label class="org-bbform-option"
+                       :class="{ 'is-checked': (run === 'server' ? batchInputs[q.id] : localDraft[q.id]) === 'true' }">
+                  <template x-if="run === 'local'">
+                    <input type="radio" :name="id + '-all-' + q.id" value="true" x-model="localDraft[q.id]" @change="onLocalFieldInput(q.id)">
+                  </template>
+                  <template x-if="run === 'server'">
+                    <input type="radio" :name="id + '-all-' + q.id" value="true" x-model="batchInputs[q.id]" @change="onServerBatchChange()">
+                  </template>
+                  <span>Có</span>
+                </label>
+                <label class="org-bbform-option"
+                       :class="{ 'is-checked': (run === 'server' ? batchInputs[q.id] : localDraft[q.id]) === 'false' }">
+                  <template x-if="run === 'local'">
+                    <input type="radio" :name="id + '-all-' + q.id" value="false" x-model="localDraft[q.id]" @change="onLocalFieldInput(q.id)">
+                  </template>
+                  <template x-if="run === 'server'">
+                    <input type="radio" :name="id + '-all-' + q.id" value="false" x-model="batchInputs[q.id]" @change="onServerBatchChange()">
+                  </template>
+                  <span>Không</span>
+                </label>
+              </div>
+            </template>
+
+            <!-- Multiselect -->
+            <template x-if="q.type === 'multiselect'">
+              <div class="org-bbform-options">
+                <template x-for="opt in q.options" :key="opt.token">
+                  <label class="org-bbform-option">
+                    <template x-if="run === 'local'">
+                      <input type="checkbox" :value="opt.token" x-model="localDraft[q.id]" @change="onLocalFieldInput(q.id)">
+                    </template>
+                    <template x-if="run === 'server'">
+                      <input type="checkbox" :value="opt.token" x-model="batchInputs[q.id]" @change="onServerBatchChange()">
+                    </template>
+                    <span x-text="opt.label"></span>
+                  </label>
+                </template>
+              </div>
+            </template>
+
+            <!-- Textarea -->
+            <template x-if="q.type === 'textarea' || q.type === 'long_text'">
+              <div>
+                <template x-if="run === 'local'">
+                  <textarea class="org-bbform-input" rows="3" :placeholder="q.placeholder || ''" x-model="localDraft[q.id]" @input.debounce.200ms="onLocalFieldInput(q.id)"></textarea>
+                </template>
+                <template x-if="run === 'server'">
+                  <textarea class="org-bbform-input" rows="3" :placeholder="q.placeholder || ''" x-model="batchInputs[q.id]" @change="onServerBatchChange()"></textarea>
+                </template>
+              </div>
+            </template>
+
+            <!-- Number / Slider / Date / Text -->
+            <template x-if="!(['multiselect','textarea','long_text','boolean','confirm'].includes(q.type)) && (!q.options || q.options.length === 0)">
+              <div>
+                <template x-if="run === 'local'">
+                  <input class="org-bbform-input"
+                         :type="(q.type === 'number' || q.type === 'integer' || q.type === 'float') ? 'number' : (q.type === 'date' ? 'date' : (q.type === 'datetime' ? 'datetime-local' : (q.type === 'email' ? 'email' : 'text')))"
+                         :step="(q.type === 'number' || q.type === 'integer' || q.type === 'float') ? 'any' : null"
+                         :min="q.min"
+                         :max="q.max"
+                         :placeholder="q.placeholder || ''"
+                         x-model="localDraft[q.id]"
+                         @input.debounce.200ms="onLocalFieldInput(q.id)">
+                </template>
+                <template x-if="run === 'server'">
+                  <input class="org-bbform-input"
+                         :type="(q.type === 'number' || q.type === 'integer' || q.type === 'float') ? 'number' : (q.type === 'date' ? 'date' : (q.type === 'datetime' ? 'datetime-local' : (q.type === 'email' ? 'email' : 'text')))"
+                         :step="(q.type === 'number' || q.type === 'integer' || q.type === 'float') ? 'any' : null"
+                         :min="q.min"
+                         :max="q.max"
+                         :placeholder="q.placeholder || ''"
+                         x-model="batchInputs[q.id]"
+                         @change="onServerBatchChange()">
+                </template>
+              </div>
+            </template>
+
+            <p class="org-bbform-field-error"
+               x-show="fieldErrors[q.id]"
+               x-text="fieldErrors[q.id]"></p>
+          </div>
+        </template>
+      </div>
+
+      <!-- Live Info Preview Blocks (run = local, view = all) -->
+      <template x-if="run === 'local' && visibleInfos.length > 0">
+        <div class="org-bbform-infos">
+          <template x-for="(txt, idx) in visibleInfos" :key="idx">
+            <div class="org-bbform-info-item" x-text="txt"></div>
+          </template>
+        </div>
+      </template>
+
+      <div class="org-bbform-nav">
+        <span></span>
+        <button type="submit" class="org-btn" :disabled="loading" x-text="save === 'pocketbase' ? 'Xem hướng dẫn' : 'Xem kết quả'"></button>
+      </div>
+    </form>
+  </template>
+
+  <!-- PENDING JOB (Async bb-player) -->
+  <template x-if="status === 'pending' && pendingJob">
+    <div class="org-bbform-pending">
+      <div class="org-bbform-spinner" aria-hidden="true"></div>
+      <p x-text="pendingJob.message || 'Đang tổng hợp khuyến nghị...'"></p>
+    </div>
+  </template>
+
+  <!-- CONCLUSION (DONE) -->
+  <template x-if="ready && status === 'done' && conclusion">
+    <div class="org-bbform-done">
+      <div class="org-triage-result"
+           :class="'org-triage-result--' + (conclusion.severity === 'urgent' ? 'danger' : (conclusion.severity || 'info'))">
+        <strong x-text="conclusion.title"></strong>
+        <template x-if="conclusion.infoBlocks && conclusion.infoBlocks.length > 0">
+          <div class="org-bbform-conclusion-blocks">
+            <template x-for="(blk, bi) in conclusion.infoBlocks" :key="bi">
+              <p x-text="blk"></p>
+            </template>
+          </div>
+        </template>
+      </div>
+
+      <template x-if="artifacts.length > 0">
+        <div class="org-bbform-artifacts">
+          <template x-for="art in artifacts" :key="art.url">
+            <a class="org-btn org-btn-secondary" :href="art.url" target="_blank" rel="noopener noreferrer" x-text="art.label"></a>
+          </template>
+        </div>
+      </template>
+
+      <div class="org-triage-nav">
+        <div class="org-bbform-nav-group">
+          <button type="button" class="org-btn org-btn-secondary" x-show="canBack" :disabled="loading" @click="goBack()">← Quay lại</button>
+          <button type="button" class="org-btn org-btn-secondary" :disabled="loading" @click="resetForm()">Làm lại</button>
+        </div>
+        <span class="org-bbform-saved-note" x-show="saveState === 'saved'">✓ Đã ghi nhận kết quả</span>
+      </div>
+    </div>
+  </template>
+
+  <!-- ERROR -->
+  <template x-if="status === 'error'">
+    <div class="org-bbform-error">
+      <p x-text="errorMessage || 'Không thể tải hoặc xử lý biểu mẫu.'"></p>
+      <button type="button" class="org-btn org-btn-secondary" @click="resetForm()">Thử lại</button>
+    </div>
+  </template>
+</div>

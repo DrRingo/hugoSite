@@ -2,7 +2,7 @@
 title: "Một kỉ niệm với Phú Trọng"
 author: ["Ringo Stark"]
 publishDate: 2024-07-23T10:18:00+07:00
-lastmod: 2026-10-03T13:28:13+07:00
+lastmod: 2026-12-05T18:32:25+07:00
 tags: ["budha"]
 categories: ["think"]
 draft: false
@@ -15,7 +15,7 @@ Số là năm ấy, trước linh cữu của chủ tịch nước Trần Đại
 
 <a id="figure--fig:nguyen-phu-trong-kim-cang-an"></a>
 
-![](/assets/images/posts/nguyen-phu-trong-kim-cang-an.jpeg)
+{{< figure src="/assets/images/posts/nguyen-phu-trong-kim-cang-an.jpeg" caption="<span class=\"figure-number\">Figure 1: </span>Kim cang ấn thủ" >}}
 
 Vậy nên, mình cảm thấy không ngạc nhiên lắm, khi biết ngài tổng bí thư đã chọn trang trí bàn thờ của mình theo phong cách Phật giáo Tây Tạng. Có lẽ ngài cũng biết, thứ Phật giáo đại thừa mình đang quản lý nó là cái hạng gì, nên ở thời điểm quyết định của cuộc đời, ngài đã đưa ra lựa chọn khác.
 

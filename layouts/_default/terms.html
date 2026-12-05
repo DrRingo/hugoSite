@@ -1,0 +1,29 @@
+{{ define "main" }}
+  <header class="mx-page-header">
+    <nav class="mx-breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ "/" | relLangURL }}">Trang chủ</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ .Title }}</span>
+    </nav>
+    <div class="mx-page-header__row">
+      <h1 class="mx-page-title">{{ .Title }}</h1>
+      <span class="mx-count-pill">{{ len .Data.Terms }} mục</span>
+    </div>
+  </header>
+
+  <div class="mx-rule-triple" aria-hidden="true"></div>
+
+  <section class="mx-term-grid" aria-label="Danh sách phân loại">
+    {{ range .Data.Terms.ByCount }}
+      <article class="mx-term-card">
+        <div class="mx-term-card__top">
+          <h2 class="mx-term-card__title">
+            <a href="{{ .Page.RelPermalink }}" class="mx-stretched-link">{{ .Page.Title }}</a>
+          </h2>
+          <span class="mx-term-card__count">{{ .Count }}</span>
+        </div>
+        <span class="mx-read-cue">Xem bài viết &rarr;</span>
+      </article>
+    {{ end }}
+  </section>
+{{ end }}

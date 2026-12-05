@@ -1,0 +1,70 @@
+<header class="mx-header">
+  <div class="mx-container">
+    <div class="mx-header__bar">
+      <a href="{{ "/" | relLangURL }}" class="mx-brand">
+        <span class="mx-brand__name">{{ .Site.Title }}</span>
+        {{ with .Site.Params.subtitle }}
+          <span class="mx-brand__sub">{{ . }}</span>
+        {{ end }}
+      </a>
+
+      <div class="mx-header__right">
+        <nav class="mx-nav" aria-label="Primary navigation">
+          {{ $current := .RelPermalink }}
+          {{ range .Site.Menus.main }}
+            {{ $url := .URL | relLangURL }}
+            {{ $isActive := or (eq $current $url) (and (ne $url "/") (hasPrefix $current $url)) }}
+            <a
+              href="{{ $url }}"
+              {{ if $isActive }}aria-current="page"{{ end }}
+              class="mx-nav__link{{ if $isActive }} is-active{{ end }}">
+              {{ .Name }}
+            </a>
+          {{ end }}
+        </nav>
+
+        <button
+          type="button"
+          id="mxThemeToggle"
+          class="mx-icon-btn"
+          aria-label="Chuyển đổi giao diện Sáng / Tối"
+          title="Chuyển đổi giao diện Sáng / Tối">
+          <span class="mx-theme-moon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+          <span class="mx-theme-sun" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          id="mxMenuToggle"
+          class="mx-icon-btn mx-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mxMobileDrawer"
+          aria-label="Mở menu điều hướng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mxMobileDrawer" class="mx-mobile-drawer" hidden>
+      <nav class="mx-mobile-drawer__list" aria-label="Mobile navigation">
+        {{ $current := .RelPermalink }}
+        {{ range .Site.Menus.main }}
+          {{ $url := .URL | relLangURL }}
+          {{ $isActive := or (eq $current $url) (and (ne $url "/") (hasPrefix $current $url)) }}
+          <a
+            href="{{ $url }}"
+            {{ if $isActive }}aria-current="page"{{ end }}
+            class="mx-mobile-drawer__link{{ if $isActive }} is-active{{ end }}">
+            {{ .Name }}
+          </a>
+        {{ end }}
+      </nav>
+    </div>
+
+    <div class="mx-rule-double" aria-hidden="true"></div>
+  </div>
+</header>

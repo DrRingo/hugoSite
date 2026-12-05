@@ -2,7 +2,7 @@
 title: "Câu chuyện hành hương"
 author: ["Ringo Stark"]
 publishDate: 2024-05-19T19:06:00+07:00
-lastmod: 2026-10-03T13:28:13+07:00
+lastmod: 2026-12-05T18:32:25+07:00
 tags: ["budha"]
 categories: ["think"]
 draft: false
@@ -23,4 +23,4 @@ Hình dưới là ở ngay ngôi chùa giác ngộ Mahabodi ấy, mình sau khi 
 
 <a id="figure--fig:laobabamahabodi"></a>
 
-![](/assets/images/posts/laobabamahabodi.jpeg)
+{{< figure src="/assets/images/posts/laobabamahabodi.jpeg" caption="<span class=\"figure-number\">Figure 1: </span>Bà lão ở chùa Maha Bohdi" >}}

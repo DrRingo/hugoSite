@@ -2,7 +2,7 @@
 title: "Đất mẹ không thể nuôi nổi những đứa con của mình"
 author: ["Ringo Stark"]
 publishDate: 2021-10-04
-lastmod: 2026-10-03T13:28:14+07:00
+lastmod: 2026-12-05T18:32:26+07:00
 tags: ["notes"]
 categories: ["think"]
 draft: false
