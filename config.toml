@@ -14,9 +14,6 @@ copyright = "Maximilian de Cato"
 
 googleAnalytics = "G-QTXQ4E3BWF"
 
-[pagination]
-  pagerSize = 10
-
 [author]
 name = "Maximilian de Cato"
 

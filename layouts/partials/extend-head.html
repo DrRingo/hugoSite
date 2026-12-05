@@ -1,0 +1,18 @@
+{{/* Shared Theme-Agnostic Org Widgets Stylesheet Bundle (org-widgets.css + theme-adapter.css) */}}
+{{- $algorithm := site.Params.fingerprintAlgorithm | default "sha256" -}}
+{{ $cssParts := slice }}
+{{ with resources.Get "css/org-widgets.css" }}
+  {{ $cssParts = $cssParts | append . }}
+{{ end }}
+{{ with resources.Get "css/theme-adapter.css" }}
+  {{ $cssParts = $cssParts | append . }}
+{{ end }}
+{{ if gt (len $cssParts) 0 }}
+  {{ $bundle := $cssParts | resources.Concat "css/org-widgets.bundle.css" | resources.Minify | resources.Fingerprint $algorithm }}
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="{{ $bundle.RelPermalink }}"
+    integrity="{{ $bundle.Data.Integrity }}"
+  />
+{{ end }}
