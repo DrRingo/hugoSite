@@ -3,7 +3,7 @@
   {{ $posts = where $posts "Params.hidden" "!=" true }}
   {{ $paginator := .Paginate $posts 10 }}
   {{ $latestPost := index $posts 0 }}
-  {{ $offset := mul (sub $paginator.PageNumber 1) $paginator.PagerSize }}
+  {{ $offset := mul (sub $paginator.PageNumber 1) 10 }}
 
   {{ if eq $paginator.PageNumber 1 }}
     <section class="mx-masthead" aria-labelledby="mx-masthead-title">

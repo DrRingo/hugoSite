@@ -1,6 +1,6 @@
 {{ define "main" }}
   {{ $paginator := .Paginate .Pages 10 }}
-  {{ $offset := mul (sub $paginator.PageNumber 1) $paginator.PagerSize }}
+  {{ $offset := mul (sub $paginator.PageNumber 1) 10 }}
 
   <header class="mx-page-header">
     <nav class="mx-breadcrumbs" aria-label="Breadcrumb">
