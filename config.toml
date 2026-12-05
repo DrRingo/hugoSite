@@ -21,6 +21,7 @@ googleAnalytics = "G-QTXQ4E3BWF"
 name = "Maximilian de Cato"
 
 [params]
+isoCode = "vi"
 description = "Ghi chú học thuật, lập trình hàm Lisp/Clojure, toán học ứng dụng và triết học."
 subtitle = "Lisp · Math · Philosophy"
 lead = "Không gian lưu trữ các ghi chú kỹ thuật, lập trình hàm, toán học ứng dụng và những suy tư về văn hóa, triết học."

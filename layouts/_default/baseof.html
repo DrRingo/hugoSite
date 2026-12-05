@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ .Site.Language.Locale | default "vi" }}">
+<html lang="{{ .Site.Params.isoCode | default (.Site.Language.Lang | default "vi") }}">
   {{- partial "head.html" . -}}
   <body>
     <a href="#main-content" class="mx-sr-only">Chuyển tới nội dung chính</a>
