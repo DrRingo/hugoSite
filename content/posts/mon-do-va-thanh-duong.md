@@ -2,7 +2,6 @@
 title: "Môn đồ và thánh đường"
 author: ["Ringo Stark"]
 publishDate: 2022-02-25
-lastmod: 2026-12-05T18:32:26+07:00
 tags: ["philosophy"]
 categories: ["think"]
 draft: false

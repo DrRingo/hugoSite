@@ -8,7 +8,7 @@
   {{ if eq $paginator.PageNumber 1 }}
     <section class="mx-masthead" aria-labelledby="mx-masthead-title">
       <div class="mx-masthead__copy">
-        <p class="mx-kicker">{{ .Site.Params.author.name | default .Site.Title }} · Sổ tay tư tưởng &amp; toán học</p>
+        <p class="mx-kicker">{{ .Site.Params.author.name | default .Site.Title }} · {{ .Site.Params.subtitle | default "Lisp · Math · Philosophy" }}</p>
         <h1 id="mx-masthead-title" class="mx-masthead__title">{{ .Site.Title }}</h1>
         <p class="mx-masthead__lead">
           {{ .Site.Params.lead | default .Site.Params.description }}
@@ -38,14 +38,16 @@
         {{ $imgRes := resources.Get (strings.TrimPrefix "assets/" $clean) }}
         {{ if or $imgRes (fileExists (printf "static/%s" $clean)) }}
           <figure class="mx-portrait-folio">
-            <img
-              src="{{ if $imgRes }}{{ ($imgRes.Fill "600x600 q90 Center").RelPermalink }}{{ else }}{{ . | relURL }}{{ end }}"
-              alt="{{ $.Site.Params.author.name | default "Maximilian de Cato" }}"
-              width="268"
-              height="268"
-              loading="eager"
-              fetchpriority="high"
-              class="mx-portrait-folio__img">
+            <div class="mx-portrait-folio__ring">
+              <img
+                src="{{ if $imgRes }}{{ ($imgRes.Fill "600x600 q90 Center").RelPermalink }}{{ else }}{{ . | relURL }}{{ end }}"
+                alt="{{ $.Site.Params.author.name | default "Maximilian de Cato" }}"
+                width="240"
+                height="240"
+                loading="eager"
+                fetchpriority="high"
+                class="mx-portrait-folio__img">
+            </div>
             <figcaption class="mx-portrait-folio__cap">
               <strong>{{ $.Site.Params.author.name | default "Maximilian de Cato" }}</strong>
               <span>{{ $.Site.Params.subtitle | default "Lisp · Math · Philosophy" }}</span>
@@ -61,9 +63,9 @@
   <section class="mx-section" aria-labelledby="mx-recent-title">
     <div class="mx-section-head">
       <h2 id="mx-recent-title" class="mx-section-title">
-        {{ if eq $paginator.PageNumber 1 }}Ghi chú &amp; Tiểu luận{{ else }}Trang {{ $paginator.PageNumber }} · Kho ghi chú{{ end }}
+        {{ if eq $paginator.PageNumber 1 }}Bài viết{{ else }}Trang {{ $paginator.PageNumber }} · Bài viết{{ end }}
       </h2>
-      <a href="{{ "/posts/" | relLangURL }}" class="mx-section-link">Toàn bộ mục lục ({{ len $posts }}) &rarr;</a>
+      <a href="{{ "/posts/" | relLangURL }}" class="mx-section-link">Tất cả bài viết ({{ len $posts }}) &rarr;</a>
     </div>
 
     {{ if eq $paginator.PageNumber 1 }}

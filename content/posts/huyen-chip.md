@@ -2,7 +2,6 @@
 title: "Về Huyền Chip và tất cả các em chip chip"
 author: ["Ringo Stark"]
 publishDate: 2013-10-04T12:47:00+07:00
-lastmod: 2026-12-05T18:32:26+07:00
 tags: ["management"]
 categories: ["think"]
 draft: false

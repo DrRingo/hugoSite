@@ -2,7 +2,6 @@
 title: "Sức mạnh của kiến trúc"
 author: ["Ringo Stark"]
 publishDate: 2026-04-30T16:56:00+07:00
-lastmod: 2026-12-05T18:32:25+07:00
 categories: ["think"]
 draft: false
 featured_image: "/assets/images/posts/nam-du-2016.jpg"

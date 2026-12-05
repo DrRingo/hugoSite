@@ -16,7 +16,7 @@
     {{ end }}
   {{ end }}
 
-  <article>
+  <article{{ if .Params.isAbout }} class="mx-page--about"{{ end }}>
     <header class="mx-article-header">
       <nav class="mx-breadcrumbs" aria-label="Breadcrumb">
         <a href="{{ "/" | relLangURL }}">Trang chủ</a>

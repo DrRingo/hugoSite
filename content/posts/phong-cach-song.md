@@ -2,7 +2,6 @@
 title: "Sự Nhất Thiết Phải Xây Dựng Một Phong Cách Sống"
 author: ["Ringo Stark"]
 publishDate: 2025-11-22T13:51:00+07:00
-lastmod: 2026-12-05T18:32:25+07:00
 categories: ["think"]
 draft: false
 featured_image: "/assets/images/posts/tom-te-bach-thach.png"

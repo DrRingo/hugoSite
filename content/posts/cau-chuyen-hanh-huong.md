@@ -2,7 +2,6 @@
 title: "Câu chuyện hành hương"
 author: ["Ringo Stark"]
 publishDate: 2024-05-19T19:06:00+07:00
-lastmod: 2026-12-05T18:32:25+07:00
 tags: ["budha"]
 categories: ["think"]
 draft: false

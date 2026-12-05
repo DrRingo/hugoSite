@@ -2,7 +2,6 @@
 title: "Bí mật của cuộc sống"
 author: ["Ringo Stark"]
 publishDate: 2025-01-05T08:15:00+07:00
-lastmod: 2026-12-05T18:32:25+07:00
 categories: ["think"]
 draft: false
 featured_image: "/assets/images/posts/gayaando.jpg"

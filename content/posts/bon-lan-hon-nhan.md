@@ -2,7 +2,6 @@
 title: "Bốn lần hôn nhân"
 author: ["Ringo Stark"]
 publishDate: 2020-08-29
-lastmod: 2026-12-05T18:32:26+07:00
 tags: ["notes"]
 categories: ["think"]
 draft: false

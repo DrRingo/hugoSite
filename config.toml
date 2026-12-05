@@ -10,6 +10,9 @@ title = "Maximilian's writing"
 locale = "vi"
 summaryLength = 42
 
+[frontmatter]
+  lastmod = ["lastmod", "modified"]
+
 copyright = "Maximilian de Cato"
 
 googleAnalytics = "G-QTXQ4E3BWF"
@@ -19,9 +22,9 @@ name = "Maximilian de Cato"
 
 [params]
 isoCode = "vi"
-description = "Ghi chú học thuật, lập trình hàm Lisp/Clojure, toán học ứng dụng và triết học."
+description = "Bài viết về lập trình hàm Lisp/Clojure, toán học ứng dụng và triết học."
 subtitle = "Lisp · Math · Philosophy"
-lead = "Không gian lưu trữ các ghi chú kỹ thuật, lập trình hàm, toán học ứng dụng và những suy tư về văn hóa, triết học."
+lead = "Không gian lưu trữ các bài viết về lập trình hàm, toán học ứng dụng, văn hóa và triết học."
 telemetryEndpoint = ""
 formApiEndpoint = ""
 math = true
@@ -33,7 +36,7 @@ favicon = "/assets/images/ui/ringochrysanthemum.ico"
 
 [params.author]
 name = "Maximilian de Cato"
-image = "/assets/images/ui/drringo.jpg"
+image = "/assets/images/ui/drringo-qibaishi.jpg"
 
 [outputFormats]
 [outputFormats.RSS]

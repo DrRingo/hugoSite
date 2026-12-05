@@ -2,7 +2,6 @@
 title: "Chúa ở trong tôi"
 author: ["Ringo Stark"]
 publishDate: 2023-12-23T00:00:00+07:00
-lastmod: 2026-12-05T18:32:25+07:00
 categories: ["think"]
 draft: false
 featured_image: "/assets/images/posts/aochoang.jpeg"
