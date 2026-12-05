@@ -2,6 +2,7 @@
 title: "Giới thiệu bb-form: Công cụ tạo form terminal đẹp mắt với Clojure"
 author: ["Ringo Stark"]
 publishDate: 2025-07-18T21:32:00+07:00
+expiryDate: 2026-06-01
 tags: ["clojure"]
 categories: ["shell"]
 draft: false
