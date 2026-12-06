@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" width="23.76mm" height="10.62mm" viewBox="0.0000 -0.0000 13.5226 6.0450">
+<style type="text/css">
+<![CDATA[
+tspan { white-space: pre; }
+]]>
+</style>
+<g transform="translate(0.0000, 5.5000)">
+<rect x="1.6740" y="-0.1400" width="1.9563" height="0.2800" ry="0.1400" fill="currentColor"/>
+</g>
+<g transform="translate(0.0000, 4.5000)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1800" stroke="currentColor" x1="0.0900" y1="0" x2="13.5226" y2="0"/>
+</g>
+<g transform="translate(0.0000, 3.5000)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1800" stroke="currentColor" x1="0.0900" y1="0" x2="13.5226" y2="0"/>
+</g>
+<g transform="translate(0.0000, 2.5000)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1800" stroke="currentColor" x1="0.0900" y1="0" x2="13.5226" y2="0"/>
+</g>
+<g transform="translate(0.0000, 1.5000)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1800" stroke="currentColor" x1="0.0900" y1="0" x2="13.5226" y2="0"/>
+</g>
+<g transform="translate(0.0000, 0.5000)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1800" stroke="currentColor" x1="0.0900" y1="0" x2="13.5226" y2="0"/>
+</g>
+<a style="color:inherit;" xlink:href="textedit:///var/folders/ns/6qj87bns793f_fbrhrzbzstc0000gn/T/ringo_synth_TB7QSb.ly:22:6:7">
+<g transform="translate(2.0000, 5.5000)">
+<path transform="scale(0.0040, -0.0040)" d="M0 -46c0 91 116 182 217 182c63 0 109 -35 109 -90c0 -87 -110 -182 -220 -182c-67 0 -106 39 -106 90z" fill="currentColor"/>
+</g>
+</a>
+<g transform="translate(3.1602, 2.5000)">
+<rect x="-0.1440" y="-0.5000" width="0.2880" height="3.3138" ry="0.0400" fill="currentColor"/>
+</g>
+<a style="color:inherit;" xlink:href="textedit:///var/folders/ns/6qj87bns793f_fbrhrzbzstc0000gn/T/ringo_synth_TB7QSb.ly:22:10:11">
+<g transform="translate(5.9542, 4.5000)">
+<path transform="scale(0.0040, -0.0040)" d="M0 -46c0 91 116 182 217 182c63 0 109 -35 109 -90c0 -87 -110 -182 -220 -182c-67 0 -106 39 -106 90z" fill="currentColor"/>
+</g>
+</a>
+<g transform="translate(7.1144, 2.5000)">
+<rect x="-0.1440" y="-1.5000" width="0.2880" height="3.3138" ry="0.0400" fill="currentColor"/>
+</g>
+<a style="color:inherit;" xlink:href="textedit:///var/folders/ns/6qj87bns793f_fbrhrzbzstc0000gn/T/ringo_synth_TB7QSb.ly:22:13:14">
+<g transform="translate(9.9084, 3.5000)">
+<path transform="scale(0.0040, -0.0040)" d="M0 -46c0 91 116 182 217 182c63 0 109 -35 109 -90c0 -87 -110 -182 -220 -182c-67 0 -106 39 -106 90z" fill="currentColor"/>
+</g>
+</a>
+<g transform="translate(11.0686, 2.5000)">
+<rect x="-0.1440" y="-2.5000" width="0.2880" height="3.3138" ry="0.0400" fill="currentColor"/>
+</g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" width="27.09mm" height="9.74mm" viewBox="0.0000 -0.0000 15.4148 5.5450">
+<style type="text/css">
+<![CDATA[
+tspan { white-space: pre; }
+]]>
+</style>
+<g transform="translate(0.0000, 5.0000)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1800" stroke="currentColor" x1="0.0900" y1="0" x2="15.4148" y2="0"/>
+</g>
+<g transform="translate(0.0000, 4.0000)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1800" stroke="currentColor" x1="0.0900" y1="0" x2="15.4148" y2="0"/>
+</g>
+<g transform="translate(0.0000, 3.0000)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1800" stroke="currentColor" x1="0.0900" y1="0" x2="15.4148" y2="0"/>
+</g>
+<g transform="translate(0.0000, 2.0000)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1800" stroke="currentColor" x1="0.0900" y1="0" x2="15.4148" y2="0"/>
+</g>
+<g transform="translate(0.0000, 1.0000)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1800" stroke="currentColor" x1="0.0900" y1="0" x2="15.4148" y2="0"/>
+</g>
+<a style="color:inherit;" xlink:href="textedit:///var/folders/ns/6qj87bns793f_fbrhrzbzstc0000gn/T/ringo_synth_mVwhr8.ly:22:5:6">
+<g transform="translate(10.5274, 5.0000)">
+<path transform="scale(0.0040, -0.0040)" d="M72 -106c40 0 204 110 231 143c7 9 11 19 11 28c0 22 -18 41 -42 41c-40 0 -204 -110 -231 -143c-7 -9 -10 -19 -10 -28c0 -22 17 -41 41 -41zM0 -67c0 71 46 203 258 203c41 0 86 -10 86 -69c0 -71 -46 -203 -258 -203c-41 0 -86 10 -86 69z" fill="currentColor"/>
+</g>
+</a>
+<a style="color:inherit;" xlink:href="textedit:///var/folders/ns/6qj87bns793f_fbrhrzbzstc0000gn/T/ringo_synth_mVwhr8.ly:22:2:3">
+<g transform="translate(5.8000, 3.5000)">
+<path transform="scale(0.0040, -0.0040)" d="M72 -106c40 0 204 110 231 143c7 9 11 19 11 28c0 22 -18 41 -42 41c-40 0 -204 -110 -231 -143c-7 -9 -10 -19 -10 -28c0 -22 17 -41 41 -41zM0 -67c0 71 46 203 258 203c41 0 86 -10 86 -69c0 -71 -46 -203 -258 -203c-41 0 -86 10 -86 69z" fill="currentColor"/>
+</g>
+</a>
+<g transform="translate(0.8000, 2.0000)">
+<path transform="scale(0.0040, -0.0040)" d="M557 -125c0 28 23 51 51 51s51 -23 51 -51s-23 -51 -51 -51s-51 23 -51 51zM557 125c0 28 23 51 51 51s51 -23 51 -51s-23 -51 -51 -51s-51 23 -51 51zM232 263c172 0 293 -88 293 -251c0 -263 -263 -414 -516 -521c-3 -3 -6 -4 -9 -4c-7 0 -13 6 -13 13c0 3 1 6 4 9
+c202 118 412 265 412 493c0 120 -63 235 -171 235c-74 0 -129 -54 -154 -126c11 5 22 8 34 8c55 0 100 -45 100 -100c0 -58 -44 -106 -100 -106c-60 0 -112 47 -112 106c0 133 102 244 232 244z" fill="currentColor"/>
+</g>
+<g transform="translate(7.0334, 3.0000)">
+<rect x="-0.1440" y="-3.0000" width="0.2880" height="3.2410" ry="0.0400" fill="currentColor"/>
+</g>
+<g transform="translate(11.7608, 3.0000)">
+<rect x="-0.1440" y="-1.5000" width="0.2880" height="3.2410" ry="0.0400" fill="currentColor"/>
+</g>
+</svg>

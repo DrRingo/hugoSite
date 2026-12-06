@@ -1002,16 +1002,25 @@ img.org-tikz-inline {
   display: inline-block;
   height: 1.35em;
   width: auto;
-  background: #ffffff;
+  background: transparent;
   border-radius: 3px;
   padding: 1px 2px;
 }
 
-.dark .org-tikz-figure img.org-tikz-svg,
-.dark .org-music-score-svg {
-  background: rgba(248, 250, 252, 0.96);
-  padding: 0.5rem;
-  border-radius: var(--org-r-md);
+.dark .org-tikz-svg-wrap,
+body.night .org-tikz-svg-wrap {
+  background: rgba(248, 250, 252, 0.94);
+  border: 1px solid var(--org-border);
+}
+
+.dark img.org-tikz-inline,
+.dark .org-music-inline img,
+.dark .org-music-score-wrap img,
+body.night img.org-tikz-inline,
+body.night .org-music-inline img,
+body.night .org-music-score-wrap img {
+  background: transparent !important;
+  filter: invert(0.92) contrast(1.06);
 }
 
 .org-tikz-figure figcaption {
@@ -1061,23 +1070,30 @@ img.org-tikz-inline {
 }
 
 .org-music-inline img {
+  display: inline-block;
   height: 1.55em;
   width: auto;
-  background: #ffffff;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
   border-radius: 3px;
 }
 
 .org-music-score-wrap {
   overflow-x: auto;
-  background: #ffffff;
+  background: var(--org-surface-alt);
+  border: 1px solid var(--org-border);
   border-radius: var(--org-r-md);
-  padding: 0.5rem;
+  padding: 0.65rem 0.75rem;
 }
 
 .org-music-score-wrap img {
   max-width: 100%;
   height: auto;
   margin: 0 auto;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
 }
 
 /* ── 11. Interactive Conditional Forms (.org-bbform*) ── */

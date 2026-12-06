@@ -1281,13 +1281,34 @@ body.night .mx-theme-sun {
   color: inherit;
 }
 
-.mx-prose img:not(.org-tikz-svg):not(.org-tikz-inline):not(.org-music-score-svg) {
+.mx-prose :where(img:not(.org-tikz-svg):not(.org-tikz-inline):not(.org-music-score-svg)) {
   display: block;
   max-width: 100%;
   height: auto;
   border: 1px solid var(--mx-ink-mid);
   padding: 3px;
   background-color: var(--mx-card);
+}
+
+.mx-prose .org-music-inline img,
+.mx-prose .org-music-score-wrap img,
+.mx-prose img.org-tikz-inline,
+.mx-prose img.org-tikz-svg {
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+}
+
+.mx-prose .org-music-inline img,
+.mx-prose img.org-tikz-inline {
+  display: inline-block;
+  margin: 0;
+}
+
+.mx-prose .org-music-score-wrap img,
+.mx-prose img.org-tikz-svg {
+  display: block;
+  margin: 0 auto;
 }
 
 .mx-prose figure {
